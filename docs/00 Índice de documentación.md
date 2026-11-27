@@ -94,6 +94,20 @@ Carpeta consignada por el docente, al mismo nivel que Sprint 01–04:
 - [Estándares de ingeniería de software (Green IT)](<03 Implementación/reduccion del impacto ambiental/02 Estandares Ingeniería de software V_1_0_0.md>)
 - [Evidencias Lighthouse / SWDM](../evidencias/)
 
+## 04 Cierre (evaluación final — corte 02/12/2026)
+
+1. [Reporte de Estado](<04 Cierre/01 Reporte de Estado V_1_0_0.md>)
+2. [Reporte de Variación](<04 Cierre/02 Reporte de Variación V_1_0_0.md>)
+3. [Análisis de Valor Ganado - EVM](<04 Cierre/03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0.md>)
+4. [Tableros de Control - Híbridos](<04 Cierre/04 Tableros de Control - Híbridos V_1_0_0.md>)
+5. [Radiadores de Información](<04 Cierre/05 Radiadores de Información V_1_0_0.md>)
+6. [Reporte Final del Proyecto](<04 Cierre/06 Reporte Final del Proyecto V_1_0_0.md>)
+7. [Lecciones Aprendidas](<04 Cierre/07 Reporte Final de Lecciones Aprendidas V_1_0_0.md>)
+
+## 05 Video proyecto
+
+- [Instrucciones y estado (pendiente MP4)](<05 Video proyecto/README.md>)
+
 ## Referencias técnicas
 
 - [README general](../README.md)

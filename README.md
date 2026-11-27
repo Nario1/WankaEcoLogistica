@@ -6,6 +6,20 @@ Este es el único README general del proyecto. Los entregables específicos se e
 
 Para recorrer toda la documentación en orden, consulte el [índice central de documentación](<docs/00 Índice de documentación.md>).
 
+## Cierre del proyecto (evaluación final)
+
+Fecha de corte documental: **02/12/2026**. Artefactos en [`docs/04 Cierre/`](<docs/04 Cierre/01 Reporte de Estado V_1_0_0.md>):
+
+1. [01 Reporte de Estado](<docs/04 Cierre/01 Reporte de Estado V_1_0_0.md>)
+2. [02 Reporte de Variación](<docs/04 Cierre/02 Reporte de Variación V_1_0_0.md>)
+3. [03 Análisis de Valor Ganado - EVM](<docs/04 Cierre/03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0.md>)
+4. [04 Tableros de Control - Híbridos](<docs/04 Cierre/04 Tableros de Control - Híbridos V_1_0_0.md>)
+5. [05 Radiadores de Información](<docs/04 Cierre/05 Radiadores de Información V_1_0_0.md>)
+6. [06 Reporte Final del Proyecto](<docs/04 Cierre/06 Reporte Final del Proyecto V_1_0_0.md>)
+7. [07 Lecciones Aprendidas](<docs/04 Cierre/07 Reporte Final de Lecciones Aprendidas V_1_0_0.md>)
+
+**Pendiente:** video MP4 (~5 min) en [`docs/05 Video proyecto/`](<docs/05 Video proyecto/README.md>).
+
 ## Estado de CI/CD (Inspección 5)
 
 [![CI](https://github.com/Nario1/WankaEcoLogistica/actions/workflows/ci.yml/badge.svg)](https://github.com/Nario1/WankaEcoLogistica/actions/workflows/ci.yml)
@@ -83,12 +97,14 @@ WankaEcoLogistica/
 │   ├── 00 Índice de documentación.md
 │   ├── 01 Inicio/               # Alcance, requisitos, usuarios y arquitectura
 │   ├── 02 Planificación/        # Backlog, Jira, riesgos y presupuesto
-│   └── 03 Implementación/
-│       ├── Sprint 01/            # Base operativa y seguridad
-│       ├── Sprint 02/            # Optimización, evidencia y retrospectiva
-│       ├── Sprint 03/            # Revisión, retrospectiva, calidad, seguridad y accesibilidad
-│       ├── Sprint 04/            # Inspección 5: revisión, retrospectiva, Playwright, SUS
-│       └── reduccion del impacto ambiental/  # Inspección 04 Green IT (informes)
+│   ├── 03 Implementación/
+│   │   ├── Sprint 01/            # Base operativa y seguridad
+│   │   ├── Sprint 02/            # Optimización, evidencia y retrospectiva
+│   │   ├── Sprint 03/            # Revisión, retrospectiva, calidad, seguridad y accesibilidad
+│   │   ├── Sprint 04/            # Inspección 5: revisión, retrospectiva, Playwright, SUS
+│   │   └── reduccion del impacto ambiental/  # Inspección 04 Green IT (informes)
+│   ├── 04 Cierre/               # Evaluación final: estado, EVM, radiadores, lecciones
+│   └── 05 Video proyecto/       # MP4 de cierre (pendiente)
 ├── evidencias/                  # Lighthouse/SWDM, cobertura, Sonar y capturas
 ├── .github/workflows/           # ci.yml, tests.yml, deploy-production.yml
 ├── backend/
@@ -118,6 +134,8 @@ WankaEcoLogistica/
 | `docs/01 Inicio/` | Define el proyecto y sus requisitos. |
 | `docs/02 Planificación/` | Organiza backlog, riesgos, presupuesto y sprints. |
 | `docs/03 Implementación/Sprint N/` | Conserva la evidencia documental de cada sprint. |
+| `docs/04 Cierre/` | Reportes de cierre, EVM, tableros y lecciones aprendidas. |
+| `docs/05 Video proyecto/` | Video elevator pitch + demo (~5 min). |
 | `backend/src/modules/` | Implementa casos de uso y endpoints por dominio. |
 | `backend/src/infrastructure/` | Conecta servicios con PostgreSQL, OSRM y TomTom. |
 | `backend/test/` | Verifica reglas, permisos, rendimiento e integraciones. |
