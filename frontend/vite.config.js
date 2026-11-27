@@ -9,6 +9,11 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
+    // Igual que el rewrite de Vercel: el bundle PROD llama a /api del mismo origen.
+    proxy: {
+      "/api": { target: "http://127.0.0.1:3000", changeOrigin: true },
+      "/health": { target: "http://127.0.0.1:3000", changeOrigin: true },
+    },
   },
   build: {
     cssCodeSplit: true,
@@ -28,6 +33,10 @@ export default defineConfig({
   preview: {
     headers: {
       "Cache-Control": "public, max-age=31536000, immutable",
+    },
+    proxy: {
+      "/api": { target: "http://127.0.0.1:3000", changeOrigin: true },
+      "/health": { target: "http://127.0.0.1:3000", changeOrigin: true },
     },
   },
 });

@@ -90,11 +90,11 @@ jobs:
       JWT_SECRET: ci-only-secret-with-at-least-32-characters
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/wanka_e2e
       DATABASE_SSL: "false"
-      CORS_ORIGIN: http://localhost:4173
+      CORS_ORIGIN: http://127.0.0.1:4173
       ADMIN_EMAIL: admin@wanka.local
       ADMIN_PASSWORD: WankaAdmin2026
-      PLAYWRIGHT_BASE_URL: http://localhost:4173
-      PLAYWRIGHT_API_URL: http://localhost:3000
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
+      PLAYWRIGHT_API_URL: http://127.0.0.1:3000
       PLAYWRIGHT_EMAIL: admin@wanka.local
       PLAYWRIGHT_PASSWORD: WankaAdmin2026
       CI: "true"
@@ -128,8 +128,8 @@ jobs:
         run: npm ci
       - name: Build & preview frontend
         working-directory: frontend
-        env:
-          VITE_API_URL: http://localhost:3000/api
+        # Sin VITE_API_URL localhost: el cliente PROD usa /api y vite preview
+        # lo proxea al Express en :3000 (mismo patrón que Vercel).
         run: |
           npm run build
           npx vite preview --host 127.0.0.1 --port 4173 &
