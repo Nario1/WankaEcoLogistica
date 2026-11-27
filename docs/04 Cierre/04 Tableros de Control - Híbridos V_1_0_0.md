@@ -34,19 +34,13 @@ xychart-beta
   line "AC" [4000, 8200, 12800, 17200]
 ```
 
-**Interpretación:** EV converge a PV al cierre; AC permanece bajo EV (eficiencia de costo).
+**Interpretación:** EV converge a PV al cierre; AC permanece bajo EV (eficiencia de costo). Fuente cuantitativa: [03 EVM](<03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0.md>).
 
-### 3.2 Flujo Acumulado / Áreas Apiladas
+### 3.2 Flujo Acumulado / Áreas Apiladas (evidencia Jira)
 
-```mermaid
-xychart-beta
-  title "Flujo acumulado de ítems Jira (referencia)"
-  x-axis [S1, S2, S3, S4]
-  y-axis "Ítems cerrados acum." 0 --> 100
-  line "Listo acum." [22, 45, 72, 95]
-```
+![Flujo Acumulado - Burnup Sprint 4](evidencias/02-burnup-proyecto.png)
 
-**Interpretación:** crecimiento sostenido de trabajo aceptado; Sprint 4 cierra el remanente de sostenibilidad/reportes/recuperación.
+**Interpretación:** el burnup de Jira (EC Sprint 4) muestra alcance estable (13 SP) y trabajo completado creciente; historial completo en [05 Radiadores](<05 Radiadores de Información V_1_0_0.md>).
 
 ### 3.3 Relación Costo-Cronograma (SPI vs. CPI, tamaño CSI)
 

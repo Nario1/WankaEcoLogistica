@@ -4,47 +4,39 @@
 
 - **Proyecto:** WankaEcoLogística Huancayo | **Marco Ágil Utilizado:** Scrum híbrido (sprints + línea base predictiva de costo/cronograma) | **Versión:** 1.0.0 | **Fecha de Corte:** 02/12/2026
 
-> **Pendiente de evidencia fotográfica:** colocar en `evidencias/` las capturas listadas al final. Mientras llegan, se documenta el análisis con datos Jira (EC board, sprints 1–4 closed) y Mermaid de respaldo.
+> Solo se usan capturas reales de Jira. Pendientes de foto: Burndown nativo, Board (Kanban) y Retrospectiva (si existen en el espacio).
 
 ## 1. Burndown Chart (Trabajo Restante)
 
-![Burndown Chart](evidencias/01-burndown-sprint4.png)
+> **Pendiente captura Jira:** Informes → **Burndown** del EC Sprint 4. Guardar como `evidencias/01-burndown-sprint4.png`.
 
-```mermaid
-xychart-beta
-  title "Burndown referencial Sprint 4 (puntos restantes)"
-  x-axis [D1, D3, D5, D7, D9, D11, D14]
-  y-axis "Restante" 0 --> 40
-  line "Ideal" [40, 33, 26, 20, 13, 7, 0]
-  line "Real" [40, 36, 30, 22, 14, 6, 0]
-```
-
-**Análisis de velocidad y tasa de finalización:** Sprint 4 cerró el backlog de EP-04 (indicadores, reportes, recuperación). La pendiente real se acercó a la ideal tras estabilizar CI; la velocidad final permitió dejar el sprint **closed** en Jira.
+**Análisis (con burnup S4 disponible):** alcance estable de **13 puntos de historia**; el 06/11/2026 se registró avance de **0 → 5 SP** (EC-10 US-006). Meta del sprint: indicadores, reportes y recuperación del servicio.
 
 ## 2. Burnup Chart (Trabajo Completado y Cambios de Alcance)
 
 ![Burnup Chart](evidencias/02-burnup-proyecto.png)
 
-```mermaid
-xychart-beta
-  title "Burnup del proyecto (alcance vs completado)"
-  x-axis [S1, S2, S3, S4]
-  y-axis "Ítems" 0 --> 110
-  line "Alcance total" [90, 95, 100, 100]
-  line "Completado" [22, 45, 72, 95]
-```
+**Historial Jira por sprint:**
 
-**Análisis de crecimiento de alcance vs. trabajo aceptado:** el alcance creció moderadamente (PWA, Green IT, dashboard/caché) sin reventar la línea base; el completado alcanzó el techo técnico al Sprint 4.
+| Sprint | Evidencia | Lectura rápida |
+|---|---|---|
+| EC Sprint 4 | ![S4](evidencias/jira-burnup-sprint4-puntos.png) | Alcance 13 SP; EC-10/12/15; +5 SP el 06/11 |
+| EC Sprint 4 (actividades) | ![S4 act](evidencias/jira-burnup-sprint4-actividades.png) | 3 actividades; cierre temprano vs directriz |
+| EC Sprint 3 | ![S3](evidencias/jira-burnup-sprint3.png) | Alcance ajustado 15→8 SP; completado = 8 |
+| EC Sprint 2 | ![S2](evidencias/jira-burnup-sprint2.png) | Alcance 13 SP; cierre concentrado al final |
+| EC Sprint 1 | ![S1](evidencias/jira-burnup-sprint1.png) | Alcance 21 SP; cierre marcado post fecha planificada |
+
+**Análisis de crecimiento de alcance vs. trabajo aceptado:** el alcance por sprint se mantuvo controlado (ajuste visible en S3: 15→8 SP). En S1/S2 el completado se registró de forma concentrada al cierre. En S4 el burnup muestra avance incremental (5/13 SP) alineado a indicadores, reportes y recuperación.
 
 ## 3. Task Board / Tablero Kanban
 
-![Task Board](evidencias/03-tablero-kanban-ec.png)
+> **Pendiente captura Jira:** menú → **Board** / Tablero EC. Guardar como `evidencias/03-tablero-kanban-ec.png`.
 
-**Análisis de flujo y cuellos de botella identificados:** el cuello principal histórico fue la columna de revisión/CI (E2E rojo bloqueaba el “Listo” percibido). Mitigación: Node 24, proxy `/api` en preview y selectores de nav. Al corte, el tablero EC muestra ítems en **Listo**.
+**Análisis de flujo y cuellos de botella (documentado en sprints):** el cuello histórico fue revisión/CI (E2E). Mitigación: Node 24, proxy `/api` en preview. Al cierre el trabajo de producto está en **Listo**.
 
 ## 4. Mood Chart (Estado de Ánimo del Equipo)
 
-Escala: 1 = muy bajo · 3 = neutro · 5 = alto. Valores reconstruidos a partir de retrospectivas de sprint (actualizar si el equipo aporta encuesta formal).
+Escala: 1 = muy bajo · 3 = neutro · 5 = alto. Valores a partir de retrospectivas de sprint (sin captura Mood en Jira).
 
 | Integrante / Rol | Sprint 1 | Sprint 2 | Sprint 3 | Sprint Final |
 |---|:---:|:---:|:---:|:---:|
@@ -58,20 +50,10 @@ Escala: 1 = muy bajo · 3 = neutro · 5 = alto. Valores reconstruidos a partir d
 
 ## 5. Tableros de Retrospectiva
 
-![Retrospectiva](evidencias/04-retrospectiva-sprint4.png)
+> **Pendiente captura Jira/Confluence** (si existe board de retro). Guardar como `evidencias/04-retrospectiva-sprint4.png`. Mientras tanto, síntesis de la retrospectiva documentada del Sprint 4:
 
-- **Lo que funcionó bien:** DoD con evidencia en repo; Conventional Commits; uso de Jira EC como fuente de verdad; corrección rápida de E2E.
-- **Oportunidades de mejora:** capturar radiadores Jira en el momento del sprint review; no dejar el video para el último día; alinear Node engines antes de subir Vitest.
-- **Acciones implementadas:** workflows en Node 24; proxy preview; checklist de cierre en esta carpeta; video marcado como pendiente explícito.
-
-### Lista de capturas Jira pendientes (para reemplazar placeholders)
-
-Guardar PNG en `docs/04 Cierre/evidencias/` con estos nombres exactos:
-
-1. `01-burndown-sprint4.png` — Reports → Burndown del **EC Sprint 4** (o sprint activo de cierre).
-2. `02-burnup-proyecto.png` — Burnup del board EC (alcance completo del proyecto).
-3. `03-tablero-kanban-ec.png` — Board **EC board** mostrando columnas con ítems en Listo.
-4. `04-retrospectiva-sprint4.png` — Retro del Sprint 4 (o captura del doc de retrospectiva + board).
-5. *(Opcional)* `05-mood-o-team-health.png` — si tienen encuesta/mood en Jira/Confluence.
+- **Lo que funcionó bien:** DoD con evidencia en repo; Conventional Commits; Jira EC como fuente de verdad; corrección rápida de E2E.
+- **Oportunidades de mejora:** capturar radiadores en el sprint review; no dejar el video al final; alinear Node engines antes de subir Vitest.
+- **Acciones implementadas:** workflows Node 24; proxy preview; checklist de cierre; video pendiente en `docs/05`.
 
 **Fin del documento**
