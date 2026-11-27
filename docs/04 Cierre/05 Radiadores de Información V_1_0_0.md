@@ -4,13 +4,32 @@
 
 - **Proyecto:** WankaEcoLogística Huancayo | **Marco Ágil Utilizado:** Scrum híbrido (sprints + línea base predictiva de costo/cronograma) | **Versión:** 1.0.0 | **Fecha de Corte:** 02/12/2026
 
-> Solo se usan capturas reales de Jira. Pendientes de foto: Burndown nativo, Board (Kanban) y Retrospectiva (si existen en el espacio).
+> Fuente: Jira Cloud, sitio `continental-team-v306vobi.atlassian.net`, proyecto **EC**, board **EC board** (id 3). Capturas del 27/11/2026. Confluence del sitio no tiene páginas de retrospectiva.
 
 ## 1. Burndown Chart (Trabajo Restante)
 
-> **Pendiente captura Jira:** Informes → **Burndown** del EC Sprint 4. Guardar como `evidencias/01-burndown-sprint4.png`.
+![Burndown Chart](evidencias/01-burndown-sprint4.png)
 
-**Análisis (con burnup S4 disponible):** alcance estable de **13 puntos de historia**; el 06/11/2026 se registró avance de **0 → 5 SP** (EC-10 US-006). Meta del sprint: indicadores, reportes y recuperación del servicio.
+Informe nativo de Jira: **Gráfica de trabajo pendiente en el sprint**, EC Sprint 4, puntos de historia. La línea roja (trabajo restante) cae de 13 a 0 alrededor del **7/11/2026**, por delante de la línea gris (tasa ideal), que llega a 0 el 17/11.
+
+**EC Sprint 4** (id 8), meta: *Cerrar el MVP con indicadores de sostenibilidad, exportación de reportes y recuperación del servicio.*
+
+| Campo | Valor real |
+|---|---|
+| Inicio | 03/11/2026 |
+| Fin planificado | 17/11/2026 |
+| Cierre real | 13/11/2026 |
+| Issues del sprint | 3 |
+| Listo | 3 (100 %) |
+| Por hacer / En curso | 0 |
+
+| Clave | Historia | Estado | Responsable |
+|---|---|---|---|
+| EC-10 | US-006 Consultar indicadores | Listo | Jhon Sidani Espinoza Mendoza |
+| EC-12 | US-008 Exportar reporte | Listo | Jhon Sidani Espinoza Mendoza |
+| EC-15 | EN-003 Recuperación de servicio | Listo | Nario German Reyes Rios |
+
+**Análisis de velocidad y tasa de finalización:** el sprint se cerró 4 días antes del fin planificado, con las 3 historias en **Listo**. El burnup de puntos (13 SP de alcance; +5 SP el 06/11 con EC-10) es el radiador que Jira sí generó para este board.
 
 ## 2. Burnup Chart (Trabajo Completado y Cambios de Alcance)
 
@@ -30,9 +49,21 @@
 
 ## 3. Task Board / Tablero Kanban
 
-> **Pendiente captura Jira:** menú → **Board** / Tablero EC. Guardar como `evidencias/03-tablero-kanban-ec.png`.
+![Lista de actividades en Listo](evidencias/03-tablero-kanban-ec.png)
 
-**Análisis de flujo y cuellos de botella (documentado en sprints):** el cuello histórico fue revisión/CI (E2E). Mitigación: Node 24, proxy `/api` en preview. Al cierre el trabajo de producto está en **Listo**.
+El tablero activo de Jira queda vacío porque no hay un sprint abierto: los cuatro sprints están cerrados y el backlog tiene 0 actividades. La vista real del flujo al corte es el filtro **Estado = Listo** (50 de 105 en la primera página; el total del informe es 105).
+
+Conteo del proyecto **EC** al 27/11/2026:
+
+| Columna | Issues |
+|---|---:|
+| Por hacer | 0 |
+| En curso | 0 |
+| Listo | 105 |
+
+No queda trabajo fuera de **Listo** (`status != Listo` devuelve 0). Las 4 épicas (EC-1 a EC-4), las historias US-001 a US-008 y EN-001 a EN-007, y las subtareas hasta EC-100 están en **Listo**.
+
+**Análisis de flujo y cuellos de botella:** al corte no hay cola en Por hacer ni en En curso. El cuello histórico, documentado en los sprints, fue la revisión/CI (E2E). Se mitigó con Node 24 y el proxy `/api` en preview. El tablero actual no muestra ese cuello: el flujo ya llegó a **Listo**.
 
 ## 4. Mood Chart (Estado de Ánimo del Equipo)
 
@@ -50,7 +81,9 @@ Escala: 1 = muy bajo · 3 = neutro · 5 = alto. Valores a partir de retrospectiv
 
 ## 5. Tableros de Retrospectiva
 
-> **Pendiente captura Jira/Confluence** (si existe board de retro). Guardar como `evidencias/04-retrospectiva-sprint4.png`. Mientras tanto, síntesis de la retrospectiva documentada del Sprint 4:
+Confluence del sitio no tiene páginas tituladas o que mencionen retrospectiva. La retrospectiva del Sprint 4 está en el repositorio: [02 Retrospectiva del Sprint](<../03 Implementación/Sprint 04/02 Retrospectiva del Sprint V_1_0_0.md>), fecha 20/11/2026.
+
+Síntesis:
 
 - **Lo que funcionó bien:** DoD con evidencia en repo; Conventional Commits; Jira EC como fuente de verdad; corrección rápida de E2E.
 - **Oportunidades de mejora:** capturar radiadores en el sprint review; no dejar el video al final; alinear Node engines antes de subir Vitest.

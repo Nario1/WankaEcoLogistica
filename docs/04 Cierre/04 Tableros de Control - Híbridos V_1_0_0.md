@@ -38,9 +38,11 @@ xychart-beta
 
 ### 3.2 Flujo Acumulado / Áreas Apiladas (evidencia Jira)
 
-![Flujo Acumulado - Burnup Sprint 4](evidencias/02-burnup-proyecto.png)
+![Flujo acumulado](evidencias/jira-flujo-acumulado.png)
 
-**Interpretación:** el burnup de Jira (EC Sprint 4) muestra alcance estable (13 SP) y trabajo completado creciente; historial completo en [05 Radiadores](<05 Radiadores de Información V_1_0_0.md>).
+![Informe de estado](evidencias/jira-informes-105.png)
+
+**Interpretación:** el diagrama de flujo acumulado de Jira muestra el paso de **Por hacer** a **Listo**. El informe del espacio totaliza **105** actividades y la leyenda de estado queda solo en **Listo**. El burnup del Sprint 4 está en [05 Radiadores](<05 Radiadores de Información V_1_0_0.md>).
 
 ### 3.3 Relación Costo-Cronograma (SPI vs. CPI, tamaño CSI)
 
