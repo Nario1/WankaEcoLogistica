@@ -4,6 +4,7 @@ import {
   login,
   loginAsAdmin,
   loginAsDriver,
+  mainNav,
 } from "./helpers/auth.js";
 
 test.describe("Autenticación y RBAC", () => {
@@ -12,10 +13,11 @@ test.describe("Autenticación y RBAC", () => {
     await expect(
       page.getByRole("heading", { name: "Dashboard operativo" }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Pedidos" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Rutas" })).toBeVisible();
+    const nav = mainNav(page);
+    await expect(nav.getByRole("button", { name: "Pedidos" })).toBeVisible();
+    await expect(nav.getByRole("button", { name: "Rutas" })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Indicadores" }),
+      nav.getByRole("button", { name: "Indicadores" }),
     ).toBeVisible();
   });
 
@@ -31,8 +33,9 @@ test.describe("Autenticación y RBAC", () => {
       "Requiere usuario conductor seed (PLAYWRIGHT_DRIVER_READY=1)",
     );
     await loginAsDriver(page);
-    await expect(page.getByRole("button", { name: "Mi ruta" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Pedidos" })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Rutas" })).toHaveCount(0);
+    const nav = mainNav(page);
+    await expect(nav.getByRole("button", { name: "Mi ruta" })).toBeVisible();
+    await expect(nav.getByRole("button", { name: "Pedidos" })).toHaveCount(0);
+    await expect(nav.getByRole("button", { name: "Rutas" })).toHaveCount(0);
   });
 });

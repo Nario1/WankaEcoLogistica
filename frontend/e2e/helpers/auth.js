@@ -24,6 +24,10 @@ export async function loginAsDriver(page) {
   await page.getByRole("button", { name: "Mi ruta" }).waitFor();
 }
 
+export function mainNav(page) {
+  return page.getByRole("navigation", { name: "Navegación principal" });
+}
+
 export async function openMenu(page, name) {
-  await page.getByRole("button", { name }).click();
+  await mainNav(page).getByRole("button", { name }).click();
 }
