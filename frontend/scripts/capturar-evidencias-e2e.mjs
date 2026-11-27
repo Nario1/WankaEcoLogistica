@@ -46,7 +46,7 @@ await page.goto(baseURL, { waitUntil: "networkidle" });
 await page.getByLabel("Correo electrónico").fill(email);
 await page.getByLabel("Contraseña").fill(password);
 await page.getByRole("button", { name: "Ingresar" }).click();
-await page.getByRole("heading", { name: "Operación logística" }).waitFor({
+await page.getByRole("heading", { name: "Dashboard operativo" }).waitFor({
   timeout: 20_000,
 });
 await page.screenshot({

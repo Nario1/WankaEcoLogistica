@@ -16,7 +16,7 @@ export async function login(page, email, password) {
 
 export async function loginAsAdmin(page) {
   await login(page, adminEmail, adminPassword);
-  await page.getByRole("heading", { name: "Operación logística" }).waitFor();
+  await page.getByRole("heading", { name: "Dashboard operativo" }).waitFor();
 }
 
 export async function loginAsDriver(page) {
