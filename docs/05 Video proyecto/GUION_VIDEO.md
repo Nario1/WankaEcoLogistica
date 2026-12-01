@@ -1,34 +1,33 @@
-# Guion del video de cierre (~5 min)
+# Guion para leer (~5 min)
 
 [← Volver al README de video](README.md) · [README principal](../../README.md)
 
-**Archivo objetivo:** `WankaEcoLogistica-cierre-02-12-2026.mp4`  
-**URL demo:** https://wanka-ecologistica.vercel.app
+Lee el texto tal cual. El primer bloque dura cerca de un minuto. El segundo, cerca de cuatro.
 
-## Segmento A — Elevator Pitch (~1:00)
+## Elevator pitch
 
-| Tiempo | Qué decir / mostrar |
-|---|---|
-| 0:00–0:15 | **Problema:** en Huancayo la logística de última milla se gestiona de forma fragmentada (pedidos, vehículos, conductores y rutas sin una sola fuente de verdad). |
-| 0:15–0:35 | **Solución:** WankaEcoLogística — app web PERN + PostGIS/PWA que centraliza pedidos, flota, rutas e indicadores. |
-| 0:35–0:50 | **Propuesta de valor:** optimización de entregas, trazabilidad operativa y reducción de impacto (CO₂ / Green IT). |
-| 0:50–1:00 | **Público objetivo:** operadores logísticos locales, administradores de flota y stakeholders académicos del Taller. |
+En Huancayo, la logística de última milla se gestiona de forma fragmentada. Los pedidos, los vehículos, los conductores y las rutas viven en hojas de cálculo y mensajes, y nadie tiene una sola fuente de verdad.
 
-## Segmento B — Demostración funcional (~4:00)
+WankaEcoLogística resuelve eso. Es una aplicación web que centraliza pedidos, flota, rutas e indicadores. Está construida con React, Node, PostgreSQL y PostGIS, y funciona como aplicación instalable.
 
-| Tiempo | Flujo | Qué mostrar |
-|---|---|---|
-| 1:00–1:30 | Login admin | Credenciales de demo; JWT / RBAC; llegada al dashboard. |
-| 1:30–2:10 | Pedidos | Listado, alta/edición, estados; evidencia de integración frontend↔API. |
-| 2:10–2:50 | Vehículos / conductores | CRUD y asignación; bajas lógicas si aplica. |
-| 2:50–3:40 | Rutas / planificación | Mapa u optimización; punto local `-12.07201, -75.20517`. |
-| 3:40–4:30 | Indicadores / reportes | Dashboard, métricas, mención caché API / PWA “Mi ruta”. |
-| 4:30–5:00 | Cierre técnico | Despliegue Vercel + mención Neon/PostGIS + CI verde; CTA de valor. |
+El valor es concreto: planificar entregas con menos kilómetros, ver el estado de cada pedido y medir el ahorro de distancia y las emisiones de CO₂.
 
-## Checklist de grabación
+Está pensada para operadores logísticos locales y para quien administra una flota pequeña en Huancayo. Ahora les muestro el sistema en funcionamiento.
 
-- [ ] Audio claro, pantalla a 1080p
-- [ ] Ambiente de producción o local estable (API arriba)
-- [ ] Sin credenciales reales en pantalla (usar demo)
-- [ ] Duración total 5:00 ± 30 s
-- [ ] Guardar el MP4 en esta carpeta y quitar el estado **PENDIENTE** del README
+## Demostración
+
+Ingreso con el usuario administrador. El sistema autentica con token y, según el rol, muestra solo lo que esa persona puede hacer. Al entrar, el tablero resume la operación del día.
+
+En Pedidos se ve el listado real. Cada pedido tiene producto, peso, prioridad y ventana horaria. Puedo registrar uno nuevo, elegir el punto de entrega en el mapa y editar o cancelar sin borrar el historial. Lo que aparece aquí viene de la API: el frontend no guarda estos datos por su cuenta.
+
+En Vehículos y Conductores se registra la flota y quién la opera. Un vehículo se puede dar de baja sin perder el historial. Un conductor no puede quedar asignado dos veces en el mismo horario.
+
+En Rutas armo la planificación. Elijo pedidos, vehículo y conductor. El sistema recomienda el vehículo activo de menor capacidad que alcance, y optimiza hasta cincuenta pedidos usando como máximo el noventa y cinco por ciento de la capacidad. Respeta prioridad, ventanas de entrega y una jornada máxima de ocho horas. El trazado sigue calles reales, y el origen es el local de WankaEcoLogística en Huancayo.
+
+El conductor, con su propio usuario, abre Mi ruta y ve en el mapa solo la ruta que le asignaron. La aplicación puede instalarse y conserva la última ruta cargada si se corta la conexión.
+
+En Indicadores consulto el CO₂, el ahorro de distancia y el nivel de servicio del periodo. Desde Reportes exporto ese mismo resultado en CSV o en PDF.
+
+El sistema que están viendo está desplegado en wanka-ecologistica.vercel.app. La base de datos geográfica está en Neon con PostGIS, y cada cambio en el repositorio pasa por integración continua antes de llegar a producción.
+
+Con esto, un operador de Huancayo deja de armar la ruta a mano y pasa a planificar, seguir y medir sus entregas en un solo lugar.

@@ -9,7 +9,7 @@
 | Ruta consignada | `docs/05 Video proyecto/` |
 | Formato | `.mp4` |
 | Duración | ~5 minutos (±30 s aceptable) |
-| Guion listo | [GUION_VIDEO.md](GUION_VIDEO.md) |
+| Texto para leer | [GUION_VIDEO.md](GUION_VIDEO.md) |
 
 ## Estructura obligatoria
 
