@@ -7,25 +7,28 @@ test.describe("Flujos principales de negocio", () => {
 
     await openMenu(page, "Pedidos");
     await expect(
-      page.getByRole("heading", { name: /Pedidos/i }),
+      page.getByRole("heading", { level: 1, name: "Pedidos" }),
     ).toBeVisible();
 
     await openMenu(page, "Vehículos");
     await expect(
-      page.getByRole("heading", { name: /Vehículos/i }),
+      page.getByRole("heading", { level: 1, name: "Vehículos" }),
     ).toBeVisible();
 
     await openMenu(page, "Indicadores");
     await expect(
-      page.getByRole("heading", { name: /Indicadores|sostenibilidad/i }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "Indicadores de sostenibilidad",
+      }),
     ).toBeVisible();
 
     await openMenu(page, "Rutas");
     await expect(
-      page.getByRole("heading", { name: "Planificación de rutas" }),
+      page.getByRole("heading", { level: 1, name: "Planificación de rutas" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Planificar nueva ruta" }),
+      page.getByRole("button", { name: "Planificar nueva ruta" }).first(),
     ).toBeVisible();
   });
 });

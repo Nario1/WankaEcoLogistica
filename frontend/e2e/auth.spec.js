@@ -23,7 +23,7 @@ test.describe("Autenticación y RBAC", () => {
 
   test("credenciales inválidas muestran error", async ({ page }) => {
     await login(page, adminEmail, "ClaveIncorrecta999");
-    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.locator("form").getByRole("alert")).toBeVisible();
     await expect(page.getByRole("button", { name: "Ingresar" })).toBeVisible();
   });
 

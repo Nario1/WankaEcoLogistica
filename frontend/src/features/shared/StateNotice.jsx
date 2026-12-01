@@ -81,7 +81,7 @@ export default function StateNotice({
         >
           <Icon />
         </Box>
-        <Typography variant="subtitle1" fontWeight={700}>
+        <Typography component="p" variant="subtitle1" fontWeight={700}>
           {title || cfg.defaultTitle}
         </Typography>
         <Typography variant="body2" color="text.secondary">
