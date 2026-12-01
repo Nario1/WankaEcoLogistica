@@ -10,7 +10,7 @@ export const driverPassword =
 export async function login(page, email, password) {
   await page.goto("/");
   await page.getByLabel("Correo electrónico").fill(email);
-  await page.getByLabel("Contraseña").fill(password);
+  await page.getByRole("textbox", { name: "Contraseña" }).fill(password);
   await page.getByRole("button", { name: "Ingresar" }).click();
 }
 
