@@ -1,5 +1,5 @@
 import { alpha } from "@mui/material/styles";
-import { gray } from "../themePrimitives";
+import { gray, green } from "../themePrimitives";
 
 export const surfacesCustomizations = {
   MuiAccordion: {
@@ -11,7 +11,7 @@ export const surfacesCustomizations = {
       root: ({ theme }) => ({
         padding: 4,
         overflow: "clip",
-        backgroundColor: (theme.vars || theme).palette.background.default,
+        backgroundColor: (theme.vars || theme).palette.background.paper,
         border: "1px solid",
         borderColor: (theme.vars || theme).palette.divider,
         ":before": {
@@ -56,35 +56,37 @@ export const surfacesCustomizations = {
   },
   MuiCard: {
     styleOverrides: {
-      root: ({ theme }) => {
-        return {
-          padding: 16,
-          gap: 16,
-          transition: "all 100ms ease",
-          backgroundColor: gray[50],
-          borderRadius: (theme.vars || theme).shape.borderRadius,
-          border: `1px solid ${(theme.vars || theme).palette.divider}`,
-          boxShadow: "none",
-          ...theme.applyStyles("dark", {
-            backgroundColor: gray[800],
-          }),
-          variants: [
-            {
-              props: {
-                variant: "outlined",
-              },
-              style: {
-                border: `1px solid ${(theme.vars || theme).palette.divider}`,
-                boxShadow: "none",
-                background: "hsl(0, 0%, 100%)",
-                ...theme.applyStyles("dark", {
-                  background: alpha(gray[900], 0.4),
-                }),
-              },
+      root: ({ theme }) => ({
+        padding: 20,
+        gap: 16,
+        transition:
+          "border-color 150ms ease, box-shadow 180ms ease, transform 180ms ease",
+        backgroundColor: "#ffffff",
+        borderRadius: 14,
+        border: `1px solid ${alpha(gray[300], 0.7)}`,
+        boxShadow:
+          "0 1px 2px rgba(6, 78, 59, 0.04), 0 8px 24px -10px rgba(6, 78, 59, 0.08)",
+        ...theme.applyStyles("dark", {
+          backgroundColor: "#121d18",
+          borderColor: alpha(green[400], 0.14),
+          boxShadow: "0 8px 24px -8px rgba(0, 0, 0, 0.55)",
+        }),
+        variants: [
+          {
+            props: {
+              variant: "outlined",
             },
-          ],
-        };
-      },
+            style: {
+              border: `1px solid ${(theme.vars || theme).palette.divider}`,
+              boxShadow: "none",
+              background: "#ffffff",
+              ...theme.applyStyles("dark", {
+                background: alpha("#121d18", 0.7),
+              }),
+            },
+          },
+        ],
+      }),
     },
   },
   MuiCardContent: {

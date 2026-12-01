@@ -4,6 +4,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
+import Chip from "@mui/material/Chip";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import ListItemText from "@mui/material/ListItemText";
@@ -609,9 +610,26 @@ export default function RoutesPage() {
             const driverName = route.driverName ?? "Sin asignar";
 
             return (
-              <TableRow key={route.id} selected={mappedRoute?.id === route.id}>
+              <TableRow
+                key={route.id}
+                hover
+                selected={mappedRoute?.id === route.id}
+              >
                 <TableCell sx={{ whiteSpace: "nowrap" }}>
-                  {route.vehiclePlate}
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "inline-block",
+                      fontFamily: "monospace",
+                      fontWeight: 700,
+                      px: 1,
+                      py: 0.35,
+                      borderRadius: 1.5,
+                      bgcolor: "action.hover",
+                    }}
+                  >
+                    {route.vehiclePlate}
+                  </Box>
                 </TableCell>
 
                 <DateTimeCell value={route.startsAt} />
@@ -620,14 +638,26 @@ export default function RoutesPage() {
 
                 <TableCell>
                   <Box title={driverName} sx={{ lineHeight: 1.3 }}>
-                    {driverName}
+                    <Typography
+                      variant="body2"
+                      fontWeight={route.driverId ? 600 : 400}
+                      color={route.driverId ? "text.primary" : "text.secondary"}
+                    >
+                      {driverName}
+                    </Typography>
                   </Box>
                 </TableCell>
 
                 <TableCell sx={{ whiteSpace: "nowrap" }}>
-                  {route.optimized
-                    ? `${route.distanceKm ?? 0} km / ${route.totalWeightKg ?? 0} kg`
-                    : "Manual"}
+                  {route.optimized ? (
+                    <Chip
+                      size="small"
+                      color="success"
+                      label={`${route.distanceKm ?? 0} km / ${route.totalWeightKg ?? 0} kg`}
+                    />
+                  ) : (
+                    <Chip size="small" color="default" label="Manual" />
+                  )}
                 </TableCell>
 
                 <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>

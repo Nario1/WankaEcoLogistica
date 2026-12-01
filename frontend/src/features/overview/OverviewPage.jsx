@@ -2,13 +2,21 @@ import { useEffect, useMemo, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
+import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
 import Co2RoundedIcon from "@mui/icons-material/Co2Rounded";
+import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import LocalShippingRoundedIcon from "@mui/icons-material/LocalShippingRounded";
+import MapRoundedIcon from "@mui/icons-material/MapRounded";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import PropTypes from "prop-types";
@@ -83,21 +91,65 @@ export default function OverviewPage({ onNavigate }) {
 
   if (isDriver) {
     return (
-      <Grid container spacing={2} sx={{ width: "100%", maxWidth: 1700 }}>
-        <Grid size={12}>
-          <Typography component="h1" variant="h5" fontWeight={700}>
-            Dashboard de campo
-          </Typography>
-          <Typography color="text.secondary">
-            Consulte su ruta asignada y la navegación del día.
-          </Typography>
-        </Grid>
-        <Grid size={12}>
-          <Button variant="contained" onClick={() => onNavigate?.("field")}>
-            Ir a Mi ruta
-          </Button>
-        </Grid>
-      </Grid>
+      <Box sx={{ width: "100%", maxWidth: 1600 }}>
+        <Card
+          sx={(theme) => ({
+            p: { xs: 3, sm: 4 },
+            background: `linear-gradient(135deg, ${alpha(
+              theme.palette.primary.main,
+              0.1,
+            )} 0%, ${alpha(theme.palette.info.main, 0.05)} 100%)`,
+          })}
+        >
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={3}
+            sx={{
+              alignItems: { sm: "center" },
+              justifyContent: "space-between",
+            }}
+          >
+            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+              <Box
+                sx={(theme) => ({
+                  width: 52,
+                  height: 52,
+                  borderRadius: 3,
+                  display: "grid",
+                  placeItems: "center",
+                  bgcolor: "primary.main",
+                  color: "primary.contrastText",
+                  flexShrink: 0,
+                  boxShadow: `0 8px 18px -6px ${alpha(
+                    theme.palette.primary.main,
+                    0.5,
+                  )}`,
+                })}
+              >
+                <MapRoundedIcon />
+              </Box>
+              <Box>
+                <Typography component="h1" variant="h5" fontWeight={700}>
+                  Dashboard de campo
+                </Typography>
+                <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                  Consulte su ruta asignada, paradas pendientes y navegación del
+                  día.
+                </Typography>
+              </Box>
+            </Stack>
+            <Button
+              variant="contained"
+              size="large"
+              endIcon={<ArrowForwardRoundedIcon />}
+              onClick={() => onNavigate?.("field")}
+              sx={{ flexShrink: 0 }}
+            >
+              Ir a Mi ruta
+            </Button>
+          </Stack>
+        </Card>
+      </Box>
     );
   }
 
@@ -105,121 +157,308 @@ export default function OverviewPage({ onNavigate }) {
   const hasIndicators = indicators?.hasData === true;
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1700 }}>
-      <Stack spacing={2}>
-        <Box>
-          <Typography component="h1" variant="h5" fontWeight={700}>
-            Dashboard operativo
-          </Typography>
-          <Typography color="text.secondary">
-            {session.user.name}, este es el resumen de los últimos 7 días y los
-            totales actuales.
-          </Typography>
-        </Box>
-
-        {error ? <Alert severity="error">{error}</Alert> : null}
-        {loading ? (
-          <CircularProgress aria-label="Cargando dashboard" />
-        ) : (
-          <>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <MetricCard
-                  icon={<AssignmentRoundedIcon color="primary" />}
-                  title="Pedidos"
-                  value={snapshot?.orders ?? 0}
-                  detail="Total registrados"
+    <Box sx={{ width: "100%", maxWidth: 1600 }}>
+      <Stack spacing={3}>
+        <Card
+          sx={(theme) => ({
+            p: { xs: 2.5, sm: 3.5 },
+            position: "relative",
+            overflow: "hidden",
+            background: `linear-gradient(135deg, ${alpha(
+              theme.palette.primary.main,
+              0.1,
+            )} 0%, ${alpha(theme.palette.info.main, 0.05)} 60%, transparent 100%)`,
+          })}
+        >
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={2}
+            sx={{
+              alignItems: { md: "center" },
+              justifyContent: "space-between",
+            }}
+          >
+            <Box>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ alignItems: "center", mb: 1, flexWrap: "wrap" }}
+              >
+                <Chip
+                  icon={<CalendarTodayRoundedIcon />}
+                  label={`Últimos 7 días (${range.from} – ${range.to})`}
+                  color="primary"
                 />
-              </Grid>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <MetricCard
-                  icon={<LocalShippingRoundedIcon color="success" />}
-                  title="Vehículos"
-                  value={snapshot?.vehicles ?? 0}
-                  detail="Flota registrada"
-                />
-              </Grid>
-              <Grid size={{ xs: 12, sm: 4 }}>
-                <MetricCard
-                  icon={<RouteRoundedIcon color="info" />}
-                  title="Rutas"
-                  value={snapshot?.routes ?? 0}
-                  detail="Planificadas en el sistema"
-                />
-              </Grid>
-            </Grid>
-
-            {indicators?.hasData === false ? (
-              <Alert severity="warning">{indicators.message}</Alert>
-            ) : null}
-
-            {hasIndicators ? (
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <MetricCard
-                    icon={<Co2RoundedIcon color="success" />}
-                    title="CO₂ (7 días)"
-                    value={`${indicators.co2.emissionsKgCo2} kg`}
-                    detail={`${indicators.routeCount} rutas · ${indicators.orderCount} pedidos`}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <MetricCard
-                    icon={<RouteRoundedIcon color="primary" />}
-                    title="Ahorro distancia"
-                    value={
-                      indicators.distance.savedPercent == null
-                        ? "N/D"
-                        : `${indicators.distance.savedPercent} %`
-                    }
-                    detail={
-                      indicators.distance.savedKm == null
-                        ? "Sin línea base en el periodo"
-                        : `${indicators.distance.savedKm} km ahorrados`
-                    }
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <MetricCard
-                    icon={<VerifiedRoundedIcon color="info" />}
-                    title="Nivel de servicio"
-                    value={
-                      indicators.serviceLevel.percent == null
-                        ? "N/D"
-                        : `${indicators.serviceLevel.percent} %`
-                    }
-                    detail={`${indicators.serviceLevel.completedOrders} de ${indicators.serviceLevel.totalOrders} pedidos`}
-                  />
-                </Grid>
-              </Grid>
-            ) : null}
+              </Stack>
+              <Typography component="h1" variant="h4" fontWeight={800}>
+                Dashboard operativo
+              </Typography>
+              <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                Hola, <strong>{session.user.name}</strong>. Este es el resumen
+                operativo y ambiental de los últimos 7 días.
+              </Typography>
+            </Box>
 
             {canSeeOps ? (
               <Stack
                 direction="row"
                 spacing={1}
                 useFlexGap
-                sx={{ flexWrap: "wrap" }}
+                sx={{ flexWrap: "wrap", flexShrink: 0 }}
               >
                 <Button
-                  variant="outlined"
-                  onClick={() => onNavigate?.("orders")}
-                >
-                  Pedidos
-                </Button>
-                <Button
-                  variant="outlined"
+                  variant="contained"
+                  startIcon={<RouteRoundedIcon />}
                   onClick={() => onNavigate?.("routes")}
                 >
                   Rutas
                 </Button>
                 <Button
                   variant="outlined"
+                  startIcon={<AssignmentRoundedIcon />}
+                  onClick={() => onNavigate?.("orders")}
+                >
+                  Pedidos
+                </Button>
+                <Button
+                  variant="outlined"
+                  startIcon={<InsightsRoundedIcon />}
                   onClick={() => onNavigate?.("indicators")}
                 >
                   Indicadores
                 </Button>
               </Stack>
+            ) : null}
+          </Stack>
+        </Card>
+
+        {error ? <Alert severity="error">{error}</Alert> : null}
+
+        {loading ? (
+          <Stack sx={{ py: 6, alignItems: "center" }}>
+            <CircularProgress aria-label="Cargando dashboard" />
+          </Stack>
+        ) : (
+          <>
+            <Box>
+              <Typography
+                variant="overline"
+                color="text.secondary"
+                sx={{
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  mb: 1.25,
+                  display: "block",
+                }}
+              >
+                Resumen de flota y carga
+              </Typography>
+              <Grid container spacing={2}>
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <MetricCard
+                    icon={<AssignmentRoundedIcon />}
+                    accent="primary"
+                    title="Pedidos"
+                    value={snapshot?.orders ?? 0}
+                    detail="Total registrados en el sistema"
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <MetricCard
+                    icon={<LocalShippingRoundedIcon />}
+                    accent="success"
+                    title="Vehículos"
+                    value={snapshot?.vehicles ?? 0}
+                    detail="Unidades de flota registradas"
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <MetricCard
+                    icon={<RouteRoundedIcon />}
+                    accent="info"
+                    title="Rutas"
+                    value={snapshot?.routes ?? 0}
+                    detail="Planificadas y en seguimiento"
+                  />
+                </Grid>
+              </Grid>
+            </Box>
+
+            {indicators?.hasData === false ? (
+              <Alert severity="warning">{indicators.message}</Alert>
+            ) : null}
+
+            {hasIndicators ? (
+              <Box>
+                <Typography
+                  variant="overline"
+                  color="text.secondary"
+                  sx={{
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    mb: 1.25,
+                    display: "block",
+                  }}
+                >
+                  Sostenibilidad y nivel de servicio (7 días)
+                </Typography>
+                <Grid container spacing={2}>
+                  <Grid size={{ xs: 12, md: 4 }}>
+                    <MetricCard
+                      icon={<Co2RoundedIcon />}
+                      accent="success"
+                      title="CO₂ (7 días)"
+                      value={`${indicators.co2.emissionsKgCo2} kg`}
+                      detail={`${indicators.routeCount} rutas · ${indicators.orderCount} pedidos`}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, md: 4 }}>
+                    <MetricCard
+                      icon={<RouteRoundedIcon />}
+                      accent="primary"
+                      title="Ahorro distancia"
+                      value={
+                        indicators.distance.savedPercent == null
+                          ? "N/D"
+                          : `${indicators.distance.savedPercent} %`
+                      }
+                      progress={
+                        indicators.distance.savedPercent == null
+                          ? undefined
+                          : Number(indicators.distance.savedPercent)
+                      }
+                      detail={
+                        indicators.distance.savedKm == null
+                          ? "Sin línea base en el periodo"
+                          : `${indicators.distance.savedKm} km ahorrados`
+                      }
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, md: 4 }}>
+                    <MetricCard
+                      icon={<VerifiedRoundedIcon />}
+                      accent="info"
+                      title="Nivel de servicio"
+                      value={
+                        indicators.serviceLevel.percent == null
+                          ? "N/D"
+                          : `${indicators.serviceLevel.percent} %`
+                      }
+                      progress={
+                        indicators.serviceLevel.percent == null
+                          ? undefined
+                          : Number(indicators.serviceLevel.percent)
+                      }
+                      detail={`${indicators.serviceLevel.completedOrders} de ${indicators.serviceLevel.totalOrders} pedidos`}
+                    />
+                  </Grid>
+                </Grid>
+              </Box>
+            ) : null}
+
+            {canSeeOps ? (
+              <Box>
+                <Typography
+                  variant="overline"
+                  color="text.secondary"
+                  sx={{
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    mb: 1.25,
+                    display: "block",
+                  }}
+                >
+                  Accesos rápidos
+                </Typography>
+                <Grid container spacing={2}>
+                  {[
+                    {
+                      id: "orders",
+                      title: "Gestión de pedidos",
+                      desc: "Registrar entregas, prioridades y ubicación en el mapa.",
+                      icon: AssignmentRoundedIcon,
+                    },
+                    {
+                      id: "routes",
+                      title: "Planificación de rutas",
+                      desc: "Asignar flota y optimizar secuencias viales reales.",
+                      icon: RouteRoundedIcon,
+                    },
+                    {
+                      id: "indicators",
+                      title: "Reportes e indicadores",
+                      desc: "Consultar emisiones CO₂, ahorros y exportar PDF/CSV.",
+                      icon: InsightsRoundedIcon,
+                    },
+                  ].map(({ id, title, desc, icon: Icon }) => (
+                    <Grid key={id} size={{ xs: 12, md: 4 }}>
+                      <Card
+                        onClick={() => onNavigate?.(id)}
+                        sx={(theme) => ({
+                          cursor: "pointer",
+                          height: "100%",
+                          "&:hover": {
+                            borderColor: theme.palette.primary.main,
+                            transform: "translateY(-2px)",
+                          },
+                        })}
+                      >
+                        <CardContent>
+                          <Stack
+                            direction="row"
+                            spacing={1.5}
+                            sx={{
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                            }}
+                          >
+                            <Stack
+                              direction="row"
+                              spacing={1.5}
+                              sx={{ alignItems: "center" }}
+                            >
+                              <Box
+                                sx={(theme) => ({
+                                  width: 38,
+                                  height: 38,
+                                  borderRadius: 2,
+                                  display: "grid",
+                                  placeItems: "center",
+                                  bgcolor: alpha(
+                                    theme.palette.primary.main,
+                                    0.1,
+                                  ),
+                                  color: "primary.main",
+                                })}
+                              >
+                                <Icon fontSize="small" />
+                              </Box>
+                              <Box>
+                                <Typography
+                                  variant="subtitle2"
+                                  fontWeight={700}
+                                >
+                                  {title}
+                                </Typography>
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                >
+                                  {desc}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                            <ArrowForwardRoundedIcon
+                              fontSize="small"
+                              color="action"
+                            />
+                          </Stack>
+                        </CardContent>
+                      </Card>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
             ) : null}
           </>
         )}

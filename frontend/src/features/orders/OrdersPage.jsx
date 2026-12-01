@@ -1,14 +1,8 @@
-
 import { useState } from "react";
-
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
 import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
@@ -17,7 +11,9 @@ import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 
+import ConfirmDialog from "../shared/ConfirmDialog";
 import FormDialog from "../shared/FormDialog";
 import ResourcePage from "../shared/ResourcePage";
 import { useApiResource } from "../shared/useApiResource";
@@ -25,11 +21,7 @@ import LocationPicker from "./LocationPicker";
 import { formatTime } from "../../utils/format";
 import Time12Field from "../shared/Time12Field";
 
-import {
-  addressInput,
-  numberInput,
-  productInput,
-} from "../shared/fieldRules";
+import { addressInput, numberInput, productInput } from "../shared/fieldRules";
 
 const emptyOrder = {
   productName: "",
@@ -63,9 +55,7 @@ export default function OrdersPage() {
     setEditing((current) => ({
       ...current,
       latitude:
-        latitude == null || latitude === ""
-          ? ""
-          : Number(latitude).toFixed(6),
+        latitude == null || latitude === "" ? "" : Number(latitude).toFixed(6),
       longitude:
         longitude == null || longitude === ""
           ? ""
@@ -76,9 +66,7 @@ export default function OrdersPage() {
   async function submit(event) {
     event.preventDefault();
 
-    const values = Object.fromEntries(
-      new FormData(event.currentTarget)
-    );
+    const values = Object.fromEntries(new FormData(event.currentTarget));
 
     const body = {
       ...values,
@@ -93,7 +81,7 @@ export default function OrdersPage() {
       await resource.mutate(
         editing.id ? "PATCH" : "POST",
         editing.id ? `/${editing.id}` : "",
-        body
+        body,
       );
 
       close();
@@ -110,10 +98,7 @@ export default function OrdersPage() {
     setRemoving(true);
 
     try {
-      await resource.mutate(
-        "DELETE",
-        `/${pendingRemoval.id}`
-      );
+      await resource.mutate("DELETE", `/${pendingRemoval.id}`);
 
       setPendingRemoval(null);
     } catch {
@@ -133,8 +118,8 @@ export default function OrdersPage() {
     >
       {!resource.loading && !resource.items.length && (
         <Alert severity="info">
-          Aún no hay pedidos. Cree el primero seleccionando su
-          punto de entrega en el mapa.
+          Aún no hay pedidos. Cree el primero seleccionando su punto de entrega
+          en el mapa.
         </Alert>
       )}
 
@@ -148,14 +133,18 @@ export default function OrdersPage() {
               <TableCell>Peso</TableCell>
               <TableCell>Prioridad</TableCell>
               <TableCell>Ventana</TableCell>
-              <TableCell />
+              <TableCell align="right">Acciones</TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {resource.items.map((order) => (
               <TableRow key={order.id} hover>
-                <TableCell>{order.productName}</TableCell>
+                <TableCell>
+                  <Typography variant="body2" fontWeight={600}>
+                    {order.productName}
+                  </Typography>
+                </TableCell>
 
                 <TableCell>{order.address}</TableCell>
 
@@ -163,8 +152,14 @@ export default function OrdersPage() {
                   <Box
                     component="span"
                     sx={{
+                      display: "inline-block",
                       fontFamily: "monospace",
                       fontSize: 12,
+                      px: 1,
+                      py: 0.35,
+                      borderRadius: 1.5,
+                      bgcolor: "action.hover",
+                      color: "text.secondary",
                     }}
                   >
                     {Number(order.latitude).toFixed(5)},{" "}
@@ -172,44 +167,55 @@ export default function OrdersPage() {
                   </Box>
                 </TableCell>
 
-                <TableCell>{order.weightKg} kg</TableCell>
+                <TableCell
+                  sx={{
+                    fontVariantNumeric: "tabular-nums",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {order.weightKg} kg
+                </TableCell>
 
                 <TableCell>
                   <Chip
                     size="small"
-                    color={
-                      order.priority === "HIGH"
-                        ? "warning"
-                        : "default"
-                    }
-                    label={
-                      order.priority === "HIGH"
-                        ? "Alta"
-                        : "Normal"
-                    }
+                    color={order.priority === "HIGH" ? "warning" : "default"}
+                    label={order.priority === "HIGH" ? "Alta" : "Normal"}
                   />
                 </TableCell>
 
-                <TableCell>
-                  {formatTime(order.windowStart)}–
-                  {formatTime(order.windowEnd)}
+                <TableCell
+                  sx={{
+                    fontVariantNumeric: "tabular-nums",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {formatTime(order.windowStart)}–{formatTime(order.windowEnd)}
                 </TableCell>
 
-                <TableCell>
-                  <Button
-                    onClick={() => setEditing({ ...order })}
+                <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ justifyContent: "flex-end" }}
                   >
-                    Editar
-                  </Button>
-
-                  {order.status === "PENDING" && (
                     <Button
-                      color="error"
-                      onClick={() => setPendingRemoval(order)}
+                      size="small"
+                      onClick={() => setEditing({ ...order })}
                     >
-                      Eliminar
+                      Editar
                     </Button>
-                  )}
+
+                    {order.status === "PENDING" && (
+                      <Button
+                        size="small"
+                        color="error"
+                        onClick={() => setPendingRemoval(order)}
+                      >
+                        Eliminar
+                      </Button>
+                    )}
+                  </Stack>
                 </TableCell>
               </TableRow>
             ))}
@@ -227,8 +233,8 @@ export default function OrdersPage() {
           submitting={submitting}
         >
           <Alert severity="info">
-            Complete los datos y marque con precisión el destino.
-            Esta ubicación se utilizará para optimizar la ruta.
+            Complete los datos y marque con precisión el destino. Esta ubicación
+            se utilizará para optimizar la ruta.
           </Alert>
 
           <TextField
@@ -263,10 +269,7 @@ export default function OrdersPage() {
             onChange={updateLocation}
           />
 
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-          >
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               name="latitude"
               label="Latitud"
@@ -309,10 +312,7 @@ export default function OrdersPage() {
             />
           </Stack>
 
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-          >
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               name="weightKg"
               label="Peso (kg)"
@@ -345,10 +345,7 @@ export default function OrdersPage() {
             </TextField>
           </Stack>
 
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-          >
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <input
               type="hidden"
               name="windowStart"
@@ -366,11 +363,7 @@ export default function OrdersPage() {
               }
             />
 
-            <input
-              type="hidden"
-              name="windowEnd"
-              value={editing.windowEnd}
-            />
+            <input type="hidden" name="windowEnd" value={editing.windowEnd} />
 
             <Time12Field
               label="Fin"
@@ -386,37 +379,15 @@ export default function OrdersPage() {
         </FormDialog>
       )}
 
-      <Dialog
+      <ConfirmDialog
         open={Boolean(pendingRemoval)}
-        onClose={() => {
-          if (!removing) setPendingRemoval(null);
-        }}
-      >
-        <DialogTitle>Eliminar pedido</DialogTitle>
-
-        <DialogContent>
-          ¿Está seguro de que desea eliminar este pedido?
-          Esta acción no se puede deshacer.
-        </DialogContent>
-
-        <DialogActions>
-          <Button
-            onClick={() => setPendingRemoval(null)}
-            disabled={removing}
-          >
-            Cancelar
-          </Button>
-
-          <Button
-            color="error"
-            variant="contained"
-            onClick={confirmRemoval}
-            disabled={removing}
-          >
-            {removing ? "Eliminando..." : "Eliminar"}
-          </Button>
-        </DialogActions>
-      </Dialog>
+        title="Eliminar pedido"
+        message="¿Está seguro de que desea eliminar este pedido? Esta acción no se puede deshacer."
+        confirmLabel="Eliminar"
+        confirming={removing}
+        onClose={() => setPendingRemoval(null)}
+        onConfirm={confirmRemoval}
+      />
     </ResourcePage>
   );
 }

@@ -1,6 +1,6 @@
 import * as React from "react";
 import PropTypes from "prop-types";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -8,7 +8,7 @@ import MuiToolbar from "@mui/material/Toolbar";
 import { tabsClasses } from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
+import LocalShippingRoundedIcon from "@mui/icons-material/LocalShippingRounded";
 import SideMenuMobile from "./SideMenuMobile";
 import MenuButton from "./MenuButton";
 import ColorModeIconDropdown from "../../shared-theme/ColorModeIconDropdown";
@@ -39,15 +39,16 @@ export default function AppNavbar({ selected, onSelect, user, onLogout }) {
   return (
     <AppBar
       position="fixed"
-      sx={{
+      sx={(theme) => ({
         display: { xs: "flex", md: "none" },
         boxShadow: 0,
-        bgcolor: "background.paper",
+        backdropFilter: "blur(10px)",
+        bgcolor: alpha(theme.palette.background.paper, 0.9),
         backgroundImage: "none",
         borderBottom: "1px solid",
         borderColor: "divider",
         top: "var(--template-frame-height, 0px)",
-      }}
+      })}
     >
       <Toolbar variant="regular">
         <Stack
@@ -62,17 +63,18 @@ export default function AppNavbar({ selected, onSelect, user, onLogout }) {
         >
           <Stack
             direction="row"
-            spacing={1}
+            spacing={1.25}
             sx={{ alignItems: "center", minWidth: 0, mr: "auto" }}
           >
             <CustomIcon />
             <Typography
-              variant="h4"
+              variant="h6"
               component="h1"
               noWrap
               sx={{
                 color: "text.primary",
-                fontSize: { xs: "1rem", sm: "1.5rem" },
+                fontSize: { xs: "1rem", sm: "1.25rem" },
+                fontWeight: 700,
                 maxWidth: { xs: "calc(100vw - 150px)", sm: "none" },
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -109,23 +111,20 @@ AppNavbar.propTypes = {
 export function CustomIcon() {
   return (
     <Box
-      sx={{
-        width: "1.5rem",
-        height: "1.5rem",
-        borderRadius: "999px",
+      sx={(theme) => ({
+        width: "2rem",
+        height: "2rem",
+        borderRadius: 2,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         alignSelf: "center",
-        backgroundImage:
-          "linear-gradient(135deg, hsl(140, 45%, 42%) 0%, hsl(152, 70%, 22%) 100%)",
-        color: "hsl(140, 40%, 96%)",
-        border: "1px solid",
-        borderColor: "hsl(152, 55%, 28%)",
-        boxShadow: "inset 0 2px 5px rgba(255, 255, 255, 0.3)",
-      }}
+        background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 100%)`,
+        color: theme.palette.primary.contrastText,
+        boxShadow: `0 4px 10px -2px ${alpha(theme.palette.primary.main, 0.4)}`,
+      })}
     >
-      <DashboardRoundedIcon color="inherit" sx={{ fontSize: "1rem" }} />
+      <LocalShippingRoundedIcon color="inherit" sx={{ fontSize: "1.1rem" }} />
     </Box>
   );
 }

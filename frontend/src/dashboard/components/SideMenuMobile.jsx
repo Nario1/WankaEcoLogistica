@@ -1,4 +1,5 @@
 import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
@@ -6,9 +7,17 @@ import Drawer, { drawerClasses } from "@mui/material/Drawer";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
-import NotificationsRoundedIcon from "@mui/icons-material/NotificationsRounded";
-import MenuButton from "./MenuButton";
 import MenuContent from "./MenuContent";
+
+function initials(name) {
+  return String(name || "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
 
 function SideMenuMobile({
   open,
@@ -38,23 +47,38 @@ function SideMenuMobile({
           height: "100%",
         }}
       >
-        <Stack direction="row" sx={{ p: 2, pb: 0, gap: 1 }}>
-          <Stack
-            direction="row"
-            sx={{ gap: 1, alignItems: "center", flexGrow: 1, p: 1 }}
+        <Stack direction="row" sx={{ p: 2, gap: 1.5, alignItems: "center" }}>
+          <Avatar
+            alt={user.name}
+            sx={{
+              width: 36,
+              height: 36,
+              bgcolor: "primary.main",
+              color: "primary.contrastText",
+              fontSize: 13,
+              fontWeight: 700,
+            }}
           >
-            <Avatar
-              sizes="small"
-              alt={user.name}
-              sx={{ width: 24, height: 24 }}
-            />
-            <Typography component="p" variant="h6">
+            {initials(user.name)}
+          </Avatar>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              component="p"
+              variant="subtitle2"
+              fontWeight={700}
+              noWrap
+            >
               {user.name}
             </Typography>
-          </Stack>
-          <MenuButton showBadge>
-            <NotificationsRoundedIcon />
-          </MenuButton>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              noWrap
+              sx={{ display: "block" }}
+            >
+              {user.email}
+            </Typography>
+          </Box>
         </Stack>
         <Divider />
         <Stack sx={{ flexGrow: 1 }}>
@@ -71,6 +95,7 @@ function SideMenuMobile({
         <Stack sx={{ p: 2 }}>
           <Button
             variant="outlined"
+            color="error"
             fullWidth
             startIcon={<LogoutRoundedIcon />}
             onClick={onLogout}

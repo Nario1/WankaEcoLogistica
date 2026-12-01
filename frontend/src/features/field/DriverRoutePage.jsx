@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import Chip from "@mui/material/Chip";
 import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import WifiOffRoundedIcon from "@mui/icons-material/WifiOffRounded";
+import WifiRoundedIcon from "@mui/icons-material/WifiRounded";
 import { apiRequest, formatApiError } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import RouteMap from "../routes/RouteMap";
@@ -168,16 +172,31 @@ export default function DriverRoutePage() {
   }, [cacheKey, loadRoutes, online]);
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1700 }}>
-      <Stack spacing={2}>
-        <Box>
-          <Typography component="h1" variant="h5" fontWeight={700}>
-            Mi ruta en el mapa
-          </Typography>
-          <Typography color="text.secondary">
-            Consulte el trazado y las paradas de la ruta que tiene asignada.
-          </Typography>
-        </Box>
+    <Box sx={{ width: "100%", maxWidth: 1600 }}>
+      <Stack spacing={2.5}>
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1.5}
+          sx={{
+            justifyContent: "space-between",
+            alignItems: { xs: "flex-start", sm: "center" },
+          }}
+        >
+          <Box>
+            <Typography component="h1" variant="h4" fontWeight={800}>
+              Mi ruta en el mapa
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              Consulte el trazado y las paradas de la ruta que tiene asignada.
+            </Typography>
+          </Box>
+          <Chip
+            icon={online ? <WifiRoundedIcon /> : <WifiOffRoundedIcon />}
+            label={online ? "En línea" : "Sin conexión"}
+            color={online ? "success" : "warning"}
+          />
+        </Stack>
+
         {!online && (
           <Alert severity="warning">
             Sin conexión. Se muestra la última información cacheada
@@ -203,30 +222,33 @@ export default function DriverRoutePage() {
           </Alert>
         )}
         {!!routes.length && (
-          <TextField
-            select
-            label="Ruta asignada"
-            value={selectedId}
-            onChange={(event) => {
-              const nextId = event.target.value;
-              setSelectedId(nextId);
-              if (!online) {
-                queueFieldSync(cacheKey, {
-                  type: "SELECT_ROUTE",
-                  routeId: nextId,
-                  at: new Date().toISOString(),
-                });
-              }
-            }}
-            sx={{ maxWidth: 480 }}
-          >
-            {routes.map((route) => (
-              <MenuItem key={route.id} value={route.id}>
-                {route.vehiclePlate} · {formatDateTime(route.startsAt)} ·{" "}
-                {route.status}
-              </MenuItem>
-            ))}
-          </TextField>
+          <Card sx={{ p: 2 }}>
+            <TextField
+              select
+              fullWidth
+              label="Ruta asignada"
+              value={selectedId}
+              onChange={(event) => {
+                const nextId = event.target.value;
+                setSelectedId(nextId);
+                if (!online) {
+                  queueFieldSync(cacheKey, {
+                    type: "SELECT_ROUTE",
+                    routeId: nextId,
+                    at: new Date().toISOString(),
+                  });
+                }
+              }}
+              sx={{ maxWidth: 520 }}
+            >
+              {routes.map((route) => (
+                <MenuItem key={route.id} value={route.id}>
+                  {route.vehiclePlate} · {formatDateTime(route.startsAt)} ·{" "}
+                  {route.status}
+                </MenuItem>
+              ))}
+            </TextField>
+          </Card>
         )}
         <RouteMap
           route={selected}

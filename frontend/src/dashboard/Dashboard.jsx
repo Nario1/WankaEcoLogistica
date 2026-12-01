@@ -72,22 +72,33 @@ export default function Dashboard(props) {
             backgroundColor: theme.vars
               ? `rgba(${theme.vars.palette.background.defaultChannel} / 1)`
               : alpha(theme.palette.background.default, 1),
+            backgroundImage: `radial-gradient(circle at 80% 0%, ${alpha(
+              theme.palette.primary.main,
+              0.05,
+            )} 0%, transparent 45%)`,
             overflow: "auto",
           })}
         >
+          <Header page={activePage.label} />
           <Stack
-            spacing={2}
+            spacing={2.5}
             sx={{
               alignItems: "center",
               width: "100%",
-              px: { xs: 2, sm: 3 },
-              pb: 5,
-              mt: { xs: "72px", md: 0 },
+              maxWidth: 1600,
+              mx: "auto",
+              px: { xs: 2, sm: 3, lg: 4 },
+              py: { xs: 2.5, md: 3 },
+              pb: 6,
+              mt: { xs: "64px", md: 0 },
             }}
           >
-            <Header page={activePage.label} />
             <Suspense
-              fallback={<CircularProgress aria-label="Cargando módulo" />}
+              fallback={
+                <Stack sx={{ py: 8, alignItems: "center" }}>
+                  <CircularProgress aria-label="Cargando módulo" />
+                </Stack>
+              }
             >
               {activePage.component}
             </Suspense>

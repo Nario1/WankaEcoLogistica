@@ -10,7 +10,10 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded";
 import Co2RoundedIcon from "@mui/icons-material/Co2Rounded";
+import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
+import PictureAsPdfRoundedIcon from "@mui/icons-material/PictureAsPdfRounded";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import { apiDownload, apiRequest, formatApiError } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
@@ -97,13 +100,13 @@ export default function IndicatorsPage() {
   const showService = focus === "all" || focus === "service";
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1700 }}>
-      <Stack spacing={2}>
+    <Box sx={{ width: "100%", maxWidth: 1600 }}>
+      <Stack spacing={2.5}>
         <Box>
-          <Typography component="h1" variant="h5" fontWeight={700}>
+          <Typography component="h1" variant="h4" fontWeight={800}>
             Indicadores de sostenibilidad
           </Typography>
-          <Typography color="text.secondary">
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
             Consulte CO₂, ahorro de distancia y nivel de servicio por periodo
             (US-006 / RF-006).
           </Typography>
@@ -111,56 +114,76 @@ export default function IndicatorsPage() {
 
         <Card component="form" onSubmit={loadIndicators}>
           <CardContent>
-            <Stack
-              direction={{ xs: "column", md: "row" }}
-              spacing={2}
-              alignItems={{ md: "flex-end" }}
-            >
-              <TextField
-                label="Desde"
-                type="date"
-                value={from}
-                onChange={(event) => setFrom(event.target.value)}
-                InputLabelProps={{ shrink: true }}
-                required
-                fullWidth
-              />
-              <TextField
-                label="Hasta"
-                type="date"
-                value={to}
-                onChange={(event) => setTo(event.target.value)}
-                InputLabelProps={{ shrink: true }}
-                required
-                fullWidth
-              />
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={loading}
-                sx={{ minWidth: 160 }}
+            <Stack spacing={2}>
+              <Typography variant="subtitle2" fontWeight={700}>
+                Rango de consulta y exportación
+              </Typography>
+              <Stack
+                direction={{ xs: "column", md: "row" }}
+                spacing={2}
+                alignItems={{ md: "flex-end" }}
               >
-                {loading ? "Calculando…" : "Consultar"}
-              </Button>
-            </Stack>
-            {canExport ? (
-              <Stack direction="row" spacing={1} mt={2} flexWrap="wrap">
+                <TextField
+                  label="Desde"
+                  type="date"
+                  value={from}
+                  onChange={(event) => setFrom(event.target.value)}
+                  InputLabelProps={{ shrink: true }}
+                  required
+                  fullWidth
+                />
+                <TextField
+                  label="Hasta"
+                  type="date"
+                  value={to}
+                  onChange={(event) => setTo(event.target.value)}
+                  InputLabelProps={{ shrink: true }}
+                  required
+                  fullWidth
+                />
                 <Button
-                  variant="outlined"
-                  disabled={Boolean(exporting)}
-                  onClick={() => exportReport("csv")}
+                  type="submit"
+                  variant="contained"
+                  startIcon={<SearchRoundedIcon />}
+                  disabled={loading}
+                  sx={{ minWidth: 170, flexShrink: 0 }}
                 >
-                  {exporting === "csv" ? "Exportando…" : "Exportar CSV"}
-                </Button>
-                <Button
-                  variant="outlined"
-                  disabled={Boolean(exporting)}
-                  onClick={() => exportReport("pdf")}
-                >
-                  {exporting === "pdf" ? "Exportando…" : "Exportar PDF"}
+                  {loading ? "Calculando…" : "Consultar"}
                 </Button>
               </Stack>
-            ) : null}
+              {canExport ? (
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  useFlexGap
+                  sx={{
+                    pt: 1.5,
+                    borderTop: "1px solid",
+                    borderColor: "divider",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    startIcon={<DownloadRoundedIcon />}
+                    disabled={Boolean(exporting)}
+                    onClick={() => exportReport("csv")}
+                  >
+                    {exporting === "csv" ? "Exportando…" : "Exportar CSV"}
+                  </Button>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    startIcon={<PictureAsPdfRoundedIcon />}
+                    disabled={Boolean(exporting)}
+                    onClick={() => exportReport("pdf")}
+                  >
+                    {exporting === "pdf" ? "Exportando…" : "Exportar PDF"}
+                  </Button>
+                </Stack>
+              ) : null}
+            </Stack>
           </CardContent>
         </Card>
 
@@ -172,7 +195,12 @@ export default function IndicatorsPage() {
 
         {indicators?.hasData ? (
           <>
-            <Stack direction="row" spacing={1} flexWrap="wrap">
+            <Stack
+              direction="row"
+              spacing={1}
+              useFlexGap
+              sx={{ flexWrap: "wrap" }}
+            >
               <Button
                 size="small"
                 variant={focus === "all" ? "contained" : "outlined"}
@@ -207,7 +235,8 @@ export default function IndicatorsPage() {
               {showCo2 ? (
                 <Grid size={{ xs: 12, md: 4 }}>
                   <MetricCard
-                    icon={<Co2RoundedIcon color="success" />}
+                    icon={<Co2RoundedIcon />}
+                    accent="success"
                     title="Emisiones CO₂"
                     value={`${indicators.co2.emissionsKgCo2} kg`}
                     detail={`Factor ${indicators.co2.emissionFactorUsed} kg/km · referencia sierra central ${indicators.co2.referenceFactor}`}
@@ -217,12 +246,18 @@ export default function IndicatorsPage() {
               {showDistance ? (
                 <Grid size={{ xs: 12, md: 4 }}>
                   <MetricCard
-                    icon={<RouteRoundedIcon color="primary" />}
+                    icon={<RouteRoundedIcon />}
+                    accent="primary"
                     title="Ahorro de distancia"
                     value={
                       indicators.distance.savedPercent == null
                         ? "N/D"
                         : `${indicators.distance.savedPercent} %`
+                    }
+                    progress={
+                      indicators.distance.savedPercent == null
+                        ? undefined
+                        : Number(indicators.distance.savedPercent)
                     }
                     detail={
                       indicators.distance.savedKm == null
@@ -235,12 +270,18 @@ export default function IndicatorsPage() {
               {showService ? (
                 <Grid size={{ xs: 12, md: 4 }}>
                   <MetricCard
-                    icon={<VerifiedRoundedIcon color="info" />}
+                    icon={<VerifiedRoundedIcon />}
+                    accent="info"
                     title="Nivel de servicio"
                     value={
                       indicators.serviceLevel.percent == null
                         ? "N/D"
                         : `${indicators.serviceLevel.percent} %`
+                    }
+                    progress={
+                      indicators.serviceLevel.percent == null
+                        ? undefined
+                        : Number(indicators.serviceLevel.percent)
                     }
                     detail={`${indicators.serviceLevel.completedOrders} de ${indicators.serviceLevel.totalOrders} pedidos en rutas completadas`}
                   />
@@ -249,6 +290,7 @@ export default function IndicatorsPage() {
               <Grid size={{ xs: 12, md: 4 }}>
                 <MetricCard
                   icon={<AssessmentRoundedIcon />}
+                  accent="warning"
                   title="Operación del periodo"
                   value={`${indicators.routeCount} rutas`}
                   detail={`${indicators.orderCount} pedidos asociados`}

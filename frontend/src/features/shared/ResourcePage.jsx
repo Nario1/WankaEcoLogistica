@@ -7,6 +7,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import AddRoundedIcon from "@mui/icons-material/AddRounded";
 
 export default function ResourcePage({
   title,
@@ -23,21 +24,31 @@ export default function ResourcePage({
   const totalPages = pagination?.totalPages ?? 0;
   const changePage = onPageChange ?? setPage;
   return (
-    <Box sx={{ width: "100%", maxWidth: 1700 }}>
+    <Box sx={{ width: "100%", maxWidth: 1600 }}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
         gap={2}
-        mb={2}
-        sx={{ justifyContent: "space-between" }}
+        mb={2.5}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: { xs: "flex-start", sm: "center" },
+        }}
       >
         <Box>
-          <Typography component="h1" variant="h5" fontWeight={700}>
+          <Typography component="h1" variant="h4" fontWeight={800}>
             {title}
           </Typography>
-          <Typography color="text.secondary">{description}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            {description}
+          </Typography>
         </Box>
         {actionLabel && (
-          <Button variant="contained" onClick={onAction}>
+          <Button
+            variant="contained"
+            startIcon={<AddRoundedIcon />}
+            onClick={onAction}
+            sx={{ flexShrink: 0 }}
+          >
             {actionLabel}
           </Button>
         )}
@@ -47,16 +58,30 @@ export default function ResourcePage({
           {error}
         </Alert>
       )}
-      <Card sx={{ p: 2, overflowX: "auto" }}>
+      <Card sx={{ p: { xs: 1.5, sm: 2.5 }, overflowX: "auto" }}>
         {loading ? (
-          <Stack sx={{ alignItems: "center", p: 4 }}>
+          <Stack sx={{ alignItems: "center", py: 6 }}>
             <CircularProgress aria-label="Cargando" />
           </Stack>
         ) : (
           children
         )}
         {totalPages > 1 && changePage ? (
-          <Stack alignItems="center" mt={2}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={1.5}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mt: 2.5,
+              pt: 2,
+              borderTop: "1px solid",
+              borderColor: "divider",
+            }}
+          >
+            <Typography variant="caption" color="text.secondary">
+              {pagination.total} registros · {pagination.limit} por página
+            </Typography>
             <Pagination
               color="primary"
               page={pagination.page}
@@ -64,9 +89,6 @@ export default function ResourcePage({
               onChange={(_event, value) => changePage(value)}
               aria-label="Paginación de resultados"
             />
-            <Typography variant="caption" color="text.secondary" mt={1}>
-              {pagination.total} registros · {pagination.limit} por página
-            </Typography>
           </Stack>
         ) : null}
       </Card>

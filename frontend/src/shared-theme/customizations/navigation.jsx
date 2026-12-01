@@ -13,15 +13,22 @@ export const navigationCustomizations = {
   MuiMenuItem: {
     styleOverrides: {
       root: ({ theme }) => ({
-        borderRadius: (theme.vars || theme).shape.borderRadius,
-        padding: "6px 8px",
+        borderRadius: 8,
+        padding: "7px 10px",
         [`&.${menuItemClasses.focusVisible}`]: {
           backgroundColor: "transparent",
         },
         [`&.${menuItemClasses.selected}`]: {
+          backgroundColor: alpha(green[700], 0.1),
+          color: green[800],
+          fontWeight: 600,
           [`&.${menuItemClasses.focusVisible}`]: {
-            backgroundColor: alpha(theme.palette.action.selected, 0.3),
+            backgroundColor: alpha(green[700], 0.16),
           },
+          ...theme.applyStyles("dark", {
+            backgroundColor: alpha(green[400], 0.15),
+            color: green[200],
+          }),
         },
       }),
     },
@@ -29,28 +36,27 @@ export const navigationCustomizations = {
   MuiMenu: {
     styleOverrides: {
       list: {
-        gap: "0px",
+        gap: "2px",
         [`&.${dividerClasses.root}`]: {
           margin: "0 -8px",
         },
       },
       paper: ({ theme }) => ({
-        marginTop: "4px",
-        borderRadius: (theme.vars || theme).shape.borderRadius,
+        marginTop: "6px",
+        borderRadius: 12,
         border: `1px solid ${(theme.vars || theme).palette.divider}`,
         backgroundImage: "none",
-        background: "hsl(0, 0%, 100%)",
+        background: "#ffffff",
         boxShadow:
-          "hsla(220, 30%, 5%, 0.07) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.07) 0px 8px 16px -5px",
+          "0 4px 20px rgba(6, 78, 59, 0.1), 0 1px 3px rgba(6, 78, 59, 0.06)",
         [`& .${buttonBaseClasses.root}`]: {
           "&.Mui-selected": {
-            backgroundColor: alpha(theme.palette.action.selected, 0.3),
+            backgroundColor: alpha(green[700], 0.1),
           },
         },
         ...theme.applyStyles("dark", {
-          background: gray[900],
-          boxShadow:
-            "hsla(220, 30%, 5%, 0.7) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.8) 0px 8px 16px -5px",
+          background: "#121d18",
+          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.6)",
         }),
       }),
     },
@@ -65,37 +71,28 @@ export const navigationCustomizations = {
       root: ({ theme }) => ({
         borderRadius: (theme.vars || theme).shape.borderRadius,
         border: "1px solid",
-        borderColor: gray[200],
-        backgroundColor: (theme.vars || theme).palette.background.paper,
-        boxShadow: `inset 0 1px 0 1px hsla(220, 0%, 100%, 0.6), inset 0 -1px 0 1px hsla(220, 35%, 90%, 0.5)`,
+        borderColor: gray[300],
+        backgroundColor: "#ffffff",
         "&:hover": {
-          borderColor: gray[300],
-          backgroundColor: (theme.vars || theme).palette.background.paper,
-          boxShadow: "none",
+          borderColor: gray[400],
+          backgroundColor: "#ffffff",
         },
         [`&.${selectClasses.focused}`]: {
           outlineOffset: 0,
-          borderColor: gray[400],
+          borderColor: green[600],
         },
         "&:before, &:after": {
           display: "none",
         },
         ...theme.applyStyles("dark", {
-          borderRadius: (theme.vars || theme).shape.borderRadius,
           borderColor: gray[700],
-          backgroundColor: (theme.vars || theme).palette.background.paper,
-          boxShadow: `inset 0 1px 0 1px ${alpha(gray[700], 0.15)}, inset 0 -1px 0 1px hsla(220, 0%, 0%, 0.7)`,
+          backgroundColor: gray[900],
           "&:hover": {
-            borderColor: alpha(gray[700], 0.7),
-            backgroundColor: (theme.vars || theme).palette.background.paper,
-            boxShadow: "none",
+            borderColor: gray[500],
+            backgroundColor: gray[900],
           },
           [`&.${selectClasses.focused}`]: {
-            outlineOffset: 0,
-            borderColor: gray[900],
-          },
-          "&:before, &:after": {
-            display: "none",
+            borderColor: green[400],
           },
         }),
       }),
@@ -118,7 +115,7 @@ export const navigationCustomizations = {
     },
     styleOverrides: {
       root: ({ theme }) => ({
-        color: (theme.vars || theme).palette.text.primary,
+        color: (theme.vars || theme).palette.primary.main,
         fontWeight: 500,
         position: "relative",
         textDecoration: "none",
@@ -130,8 +127,8 @@ export const navigationCustomizations = {
           height: "1px",
           bottom: 0,
           left: 0,
-          backgroundColor: (theme.vars || theme).palette.text.secondary,
-          opacity: 0.3,
+          backgroundColor: (theme.vars || theme).palette.primary.main,
+          opacity: 0.35,
           transition: "width 0.3s ease, opacity 0.3s ease",
         },
         "&:hover::before": {
@@ -148,21 +145,29 @@ export const navigationCustomizations = {
   MuiDrawer: {
     styleOverrides: {
       paper: ({ theme }) => ({
-        backgroundColor: (theme.vars || theme).palette.background.default,
+        backgroundColor: (theme.vars || theme).palette.background.paper,
       }),
     },
   },
   MuiPaginationItem: {
     styleOverrides: {
       root: ({ theme }) => ({
+        borderRadius: 8,
+        fontWeight: 600,
         "&.Mui-selected": {
-          color: "white",
+          color: "#ffffff",
           backgroundColor: green[700],
+          "&:hover": {
+            backgroundColor: green[800],
+          },
         },
         ...theme.applyStyles("dark", {
           "&.Mui-selected": {
-            color: "black",
-            backgroundColor: (theme.vars || theme).palette.grey[50],
+            color: "#052e16",
+            backgroundColor: green[400],
+            "&:hover": {
+              backgroundColor: green[300],
+            },
           },
         }),
       }),
@@ -172,17 +177,14 @@ export const navigationCustomizations = {
     styleOverrides: {
       root: { minHeight: "fit-content" },
       indicator: ({ theme }) => ({
-        backgroundColor: (theme.vars || theme).palette.grey[800],
-        ...theme.applyStyles("dark", {
-          backgroundColor: (theme.vars || theme).palette.grey[200],
-        }),
+        backgroundColor: (theme.vars || theme).palette.primary.main,
       }),
     },
   },
   MuiTab: {
     styleOverrides: {
       root: ({ theme }) => ({
-        padding: "6px 8px",
+        padding: "6px 12px",
         marginBottom: "8px",
         textTransform: "none",
         minWidth: "fit-content",
@@ -197,7 +199,8 @@ export const navigationCustomizations = {
           borderColor: gray[200],
         },
         [`&.${tabClasses.selected}`]: {
-          color: gray[900],
+          color: green[800],
+          fontWeight: 600,
         },
         ...theme.applyStyles("dark", {
           ":hover": {
@@ -206,7 +209,7 @@ export const navigationCustomizations = {
             borderColor: gray[700],
           },
           [`&.${tabClasses.selected}`]: {
-            color: "#fff",
+            color: green[300],
           },
         }),
       }),
@@ -230,9 +233,7 @@ export const navigationCustomizations = {
         width: 12,
         height: 12,
         borderRadius: "50%",
-        "& text": {
-          display: "none",
-        },
+        "& text": { display: "none" },
         "&.Mui-active": {
           border: "none",
           color: (theme.vars || theme).palette.primary.main,
@@ -252,15 +253,6 @@ export const navigationCustomizations = {
             color: (theme.vars || theme).palette.success.light,
           },
         }),
-        variants: [
-          {
-            props: { completed: true },
-            style: {
-              width: 12,
-              height: 12,
-            },
-          },
-        ],
       }),
     },
   },

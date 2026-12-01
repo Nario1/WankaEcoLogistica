@@ -1,13 +1,17 @@
 import { useState } from "react";
+import Alert from "@mui/material/Alert";
+import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import MenuItem from "@mui/material/MenuItem";
+import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useAuth } from "../../auth/AuthContext";
 import FormDialog from "../shared/FormDialog";
 import ConfirmDialog from "../shared/ConfirmDialog";
@@ -20,6 +24,16 @@ import {
 } from "../shared/fieldRules";
 
 const emptyDriver = { name: "", email: "", password: "", status: "ACTIVE" };
+
+function initials(name) {
+  return String(name || "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
 
 export default function DriversPage() {
   const { session } = useAuth();
@@ -70,45 +84,88 @@ export default function DriversPage() {
       actionLabel={isAdmin ? "Nuevo conductor" : undefined}
       onAction={() => setEditing({ ...emptyDriver })}
     >
-      <Table size="small">
-        <TableHead>
-          <TableRow>
-            <TableCell>Nombre</TableCell>
-            <TableCell>Correo</TableCell>
-            <TableCell>Estado</TableCell>
-            <TableCell />
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {resource.items.map((driver) => (
-            <TableRow key={driver.id}>
-              <TableCell>{driver.name}</TableCell>
-              <TableCell>{driver.email}</TableCell>
-              <TableCell>
-                <Chip
-                  size="small"
-                  color={driver.status === "ACTIVE" ? "success" : "default"}
-                  label={driver.status === "ACTIVE" ? "Disponible" : "Inactivo"}
-                />
-              </TableCell>
-              <TableCell>
-                {isAdmin && (
-                  <>
-                    <Button onClick={() => setEditing({ ...driver })}>
-                      Editar
-                    </Button>
-                    {driver.status === "ACTIVE" && (
-                      <Button color="error" onClick={() => setPendingRemoval(driver)}>
-                        Eliminar
-                      </Button>
-                    )}
-                  </>
-                )}
-              </TableCell>
+      {!resource.loading && !resource.items.length ? (
+        <Alert severity="info">
+          Aún no hay conductores registrados en el sistema.
+        </Alert>
+      ) : (
+        <Table size="small">
+          <TableHead>
+            <TableRow>
+              <TableCell>Nombre</TableCell>
+              <TableCell>Correo</TableCell>
+              <TableCell>Estado</TableCell>
+              <TableCell align="right">{isAdmin ? "Acciones" : ""}</TableCell>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHead>
+          <TableBody>
+            {resource.items.map((driver) => (
+              <TableRow key={driver.id} hover>
+                <TableCell>
+                  <Stack
+                    direction="row"
+                    spacing={1.25}
+                    sx={{ alignItems: "center" }}
+                  >
+                    <Avatar
+                      sx={{
+                        width: 30,
+                        height: 30,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        bgcolor: "primary.main",
+                        color: "primary.contrastText",
+                      }}
+                    >
+                      {initials(driver.name)}
+                    </Avatar>
+                    <Typography variant="body2" fontWeight={600}>
+                      {driver.name}
+                    </Typography>
+                  </Stack>
+                </TableCell>
+                <TableCell sx={{ color: "text.secondary" }}>
+                  {driver.email}
+                </TableCell>
+                <TableCell>
+                  <Chip
+                    size="small"
+                    color={driver.status === "ACTIVE" ? "success" : "default"}
+                    label={
+                      driver.status === "ACTIVE" ? "Disponible" : "Inactivo"
+                    }
+                  />
+                </TableCell>
+                <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                  {isAdmin && (
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      sx={{ justifyContent: "flex-end" }}
+                    >
+                      <Button
+                        size="small"
+                        onClick={() => setEditing({ ...driver })}
+                      >
+                        Editar
+                      </Button>
+                      {driver.status === "ACTIVE" && (
+                        <Button
+                          size="small"
+                          color="error"
+                          onClick={() => setPendingRemoval(driver)}
+                        >
+                          Eliminar
+                        </Button>
+                      )}
+                    </Stack>
+                  )}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
       {editing && (
         <FormDialog
           open
