@@ -4,6 +4,7 @@ import Stack from "@mui/material/Stack";
 import { alpha } from "@mui/material/styles";
 import EcoRoundedIcon from "@mui/icons-material/EnergySavingsLeafRounded";
 import NavbarBreadcrumbs from "./NavbarBreadcrumbs";
+import NotificationBell from "./NotificationBell";
 import ColorModeIconDropdown from "../../shared-theme/ColorModeIconDropdown";
 import PropTypes from "prop-types";
 
@@ -18,8 +19,8 @@ export default function Header({ page }) {
         zIndex: theme.zIndex.appBar - 1,
         backdropFilter: "blur(10px)",
         backgroundColor: theme.vars
-          ? `rgba(${theme.vars.palette.background.defaultChannel} / 0.84)`
-          : alpha(theme.palette.background.default, 0.84),
+          ? `rgba(${theme.vars.palette.background.defaultChannel} / 0.86)`
+          : alpha(theme.palette.background.default, 0.86),
         borderBottom: "1px solid",
         borderColor: "divider",
       })}
@@ -38,14 +39,15 @@ export default function Header({ page }) {
         spacing={2}
       >
         <NavbarBreadcrumbs page={page} />
-        <Stack direction="row" sx={{ gap: 1.25, alignItems: "center" }}>
+        <Stack direction="row" sx={{ gap: 1, alignItems: "center" }}>
           <Chip
             icon={<EcoRoundedIcon />}
-            label="Huancayo · En línea"
+            label="Huancayo · Última milla"
             color="primary"
             variant="outlined"
             sx={{ display: { xs: "none", lg: "inline-flex" } }}
           />
+          <NotificationBell />
           <ColorModeIconDropdown />
         </Stack>
       </Stack>

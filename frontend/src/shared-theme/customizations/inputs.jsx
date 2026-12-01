@@ -6,7 +6,7 @@ import { toggleButtonClasses } from "@mui/material/ToggleButton";
 import CheckBoxOutlineBlankRoundedIcon from "@mui/icons-material/CheckBoxOutlineBlankRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
-import { gray, brand, green } from "../themePrimitives";
+import { gray, brand, green, navy } from "../themePrimitives";
 
 export const inputsCustomizations = {
   MuiButtonBase: {
@@ -17,9 +17,10 @@ export const inputsCustomizations = {
     styleOverrides: {
       root: ({ theme }) => ({
         boxSizing: "border-box",
-        transition: "all 140ms cubic-bezier(0.2, 0, 0, 1)",
+        transition:
+          "background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease",
         "&:focus-visible": {
-          outline: `3px solid ${alpha(theme.palette.primary.main, 0.4)}`,
+          outline: `3px solid ${alpha(theme.palette.primary.main, 0.38)}`,
           outlineOffset: "2px",
         },
       }),
@@ -27,12 +28,15 @@ export const inputsCustomizations = {
   },
   MuiButton: {
     styleOverrides: {
-      root: ({ theme }) => ({
+      root: {
         boxShadow: "none",
-        borderRadius: (theme.vars || theme).shape.borderRadius,
+        borderRadius: 10,
         textTransform: "none",
         fontWeight: 600,
         letterSpacing: "-0.005em",
+        "&:active:not(:disabled)": {
+          transform: "scale(0.985)",
+        },
         variants: [
           {
             props: { size: "small" },
@@ -62,22 +66,22 @@ export const inputsCustomizations = {
               color: "primary",
               variant: "contained",
             },
-            style: {
-              color: "#ffffff",
-              backgroundColor: green[700],
-              backgroundImage: `linear-gradient(180deg, ${green[600]} 0%, ${green[700]} 100%)`,
-              boxShadow: `0 1px 2px ${alpha(green[900], 0.18)}, inset 0 1px 0 ${alpha("#ffffff", 0.18)}`,
-              border: `1px solid ${green[800]}`,
+            style: ({ theme }) => ({
+              color: "#FFFFFF",
+              backgroundColor: green[500],
+              backgroundImage: `linear-gradient(180deg, ${green[500]} 0%, ${green[700]} 100%)`,
+              boxShadow: `0 1px 2px ${alpha(green[900], 0.16)}, inset 0 1px 0 ${alpha("#FFFFFF", 0.16)}`,
+              border: `1px solid ${green[700]}`,
               "&:hover": {
-                backgroundImage: `linear-gradient(180deg, ${green[700]} 0%, ${green[800]} 100%)`,
-                boxShadow: `0 6px 14px -4px ${alpha(green[700], 0.45)}`,
+                backgroundImage: `linear-gradient(180deg, ${green[600]} 0%, ${green[800]} 100%)`,
+                boxShadow: `0 6px 16px -4px ${alpha(green[500], 0.4)}`,
               },
               "&:active": {
-                backgroundColor: green[900],
+                backgroundColor: green[800],
                 backgroundImage: "none",
               },
               "&.Mui-disabled": {
-                color: gray[500],
+                color: gray[400],
                 backgroundColor: gray[100],
                 backgroundImage: "none",
                 boxShadow: "none",
@@ -85,7 +89,7 @@ export const inputsCustomizations = {
                 opacity: 1,
               },
               ...theme.applyStyles("dark", {
-                color: "#052e16",
+                color: "#052E16",
                 backgroundColor: green[400],
                 backgroundImage: `linear-gradient(180deg, ${green[300]} 0%, ${green[400]} 100%)`,
                 boxShadow: `0 4px 14px -4px ${alpha(green[400], 0.4)}`,
@@ -94,18 +98,14 @@ export const inputsCustomizations = {
                   backgroundImage: `linear-gradient(180deg, ${green[200]} 0%, ${green[400]} 100%)`,
                   boxShadow: `0 6px 18px -4px ${alpha(green[400], 0.55)}`,
                 },
-                "&:active": {
-                  backgroundColor: green[500],
-                  backgroundImage: "none",
-                },
                 "&.Mui-disabled": {
                   color: gray[500],
-                  backgroundColor: gray[800],
+                  backgroundColor: navy[900],
                   backgroundImage: "none",
-                  borderColor: gray[700],
+                  borderColor: alpha(gray[400], 0.16),
                 },
               }),
-            },
+            }),
           },
           {
             props: {
@@ -113,8 +113,8 @@ export const inputsCustomizations = {
               variant: "contained",
             },
             style: {
-              color: "#ffffff",
-              backgroundColor: brand[600],
+              color: "#FFFFFF",
+              backgroundColor: brand[500],
               backgroundImage: `linear-gradient(180deg, ${brand[500]} 0%, ${brand[600]} 100%)`,
               border: `1px solid ${brand[700]}`,
               "&:hover": {
@@ -127,90 +127,77 @@ export const inputsCustomizations = {
             props: {
               variant: "outlined",
             },
-            style: {
+            style: ({ theme }) => ({
               color: (theme.vars || theme).palette.text.primary,
               border: "1px solid",
-              borderColor: gray[300],
-              backgroundColor: "#ffffff",
+              borderColor: gray[200],
+              backgroundColor: "#FFFFFF",
               "&:hover": {
                 backgroundColor: green[50],
-                borderColor: green[300],
-                color: green[800],
+                borderColor: green[500],
+                color: green[700],
               },
               "&:active": {
                 backgroundColor: green[100],
               },
               ...theme.applyStyles("dark", {
-                backgroundColor: alpha(gray[800], 0.7),
-                borderColor: gray[700],
+                backgroundColor: "#101E2C",
+                borderColor: alpha(gray[400], 0.22),
                 "&:hover": {
                   backgroundColor: alpha(green[900], 0.45),
                   borderColor: alpha(green[400], 0.5),
                   color: green[200],
                 },
-                "&:active": {
-                  backgroundColor: alpha(green[900], 0.7),
-                },
               }),
-            },
+            }),
           },
           {
             props: {
               variant: "text",
             },
-            style: {
-              color: gray[700],
+            style: ({ theme }) => ({
+              color: gray[600],
               "&:hover": {
-                backgroundColor: alpha(green[700], 0.07),
-                color: green[800],
-              },
-              "&:active": {
-                backgroundColor: alpha(green[700], 0.12),
+                backgroundColor: green[50],
+                color: green[700],
               },
               ...theme.applyStyles("dark", {
-                color: gray[200],
+                color: gray[300],
                 "&:hover": {
-                  backgroundColor: alpha(green[400], 0.1),
+                  backgroundColor: alpha(green[400], 0.12),
                   color: green[300],
                 },
-                "&:active": {
-                  backgroundColor: alpha(green[400], 0.16),
-                },
               }),
-            },
+            }),
           },
         ],
-      }),
+      },
     },
   },
   MuiIconButton: {
     styleOverrides: {
       root: ({ theme }) => ({
         boxShadow: "none",
-        borderRadius: (theme.vars || theme).shape.borderRadius,
+        borderRadius: 10,
         textTransform: "none",
         fontWeight: theme.typography.fontWeightMedium,
         letterSpacing: 0,
         color: (theme.vars || theme).palette.text.primary,
         border: "1px solid",
         borderColor: gray[200],
-        backgroundColor: "#ffffff",
+        backgroundColor: "#FFFFFF",
         "&:hover": {
           backgroundColor: green[50],
-          borderColor: green[300],
-        },
-        "&:active": {
-          backgroundColor: green[100],
+          borderColor: green[500],
+          color: green[700],
         },
         ...theme.applyStyles("dark", {
-          backgroundColor: gray[800],
-          borderColor: gray[700],
+          backgroundColor: "#101E2C",
+          borderColor: alpha(gray[400], 0.2),
           "&:hover": {
             backgroundColor: alpha(green[900], 0.5),
-            borderColor: alpha(green[400], 0.4),
-          },
-          "&:active": {
-            backgroundColor: gray[900],
+            borderColor: alpha(green[400], 0.45),
+            color: green[300],
           },
         }),
         variants: [
@@ -220,7 +207,7 @@ export const inputsCustomizations = {
               width: "2.25rem",
               height: "2.25rem",
               padding: "0.25rem",
-              [`& .${svgIconClasses.root}`]: { fontSize: "1.05rem" },
+              [`& .${svgIconClasses.root}`]: { fontSize: "1.1rem" },
             },
           },
           {
@@ -242,16 +229,16 @@ export const inputsCustomizations = {
         padding: 3,
         border: `1px solid ${gray[200]}`,
         [`& .${toggleButtonGroupClasses.selected}`]: {
-          color: green[800],
-          backgroundColor: "#ffffff",
-          boxShadow: "0 1px 3px rgba(6, 78, 59, 0.12)",
+          color: green[700],
+          backgroundColor: "#FFFFFF",
+          boxShadow: "0 1px 3px rgba(20, 45, 69, 0.12)",
         },
         ...theme.applyStyles("dark", {
-          backgroundColor: gray[900],
-          borderColor: gray[700],
+          backgroundColor: navy[950],
+          borderColor: alpha(gray[400], 0.2),
           [`& .${toggleButtonGroupClasses.selected}`]: {
             color: green[300],
-            backgroundColor: gray[800],
+            backgroundColor: navy[800],
           },
         }),
       }),
@@ -265,7 +252,7 @@ export const inputsCustomizations = {
         border: "none",
         borderRadius: "8px !important",
         fontWeight: 600,
-        color: gray[600],
+        color: gray[500],
         ...theme.applyStyles("dark", {
           color: gray[400],
           [`&.${toggleButtonClasses.selected}`]: {
@@ -294,33 +281,33 @@ export const inputsCustomizations = {
         borderRadius: 5,
         border: "1px solid",
         borderColor: gray[300],
-        backgroundColor: "#ffffff",
-        transition: "border-color, background-color, 120ms ease-in",
+        backgroundColor: "#FFFFFF",
+        transition: "border-color 120ms ease, background-color 120ms ease",
         "&:hover": {
           borderColor: green[500],
         },
         "&.Mui-focusVisible": {
           outline: `3px solid ${alpha(green[500], 0.35)}`,
           outlineOffset: "2px",
-          borderColor: green[600],
+          borderColor: green[500],
         },
         "&.Mui-checked": {
-          color: "white",
-          backgroundColor: green[700],
-          borderColor: green[700],
+          color: "#FFFFFF",
+          backgroundColor: green[500],
+          borderColor: green[500],
           boxShadow: "none",
           "&:hover": {
-            backgroundColor: green[800],
+            backgroundColor: green[700],
           },
         },
         ...theme.applyStyles("dark", {
           borderColor: gray[600],
-          backgroundColor: gray[900],
+          backgroundColor: navy[950],
           "&:hover": {
             borderColor: green[400],
           },
           "&.Mui-checked": {
-            color: "#052e16",
+            color: "#052E16",
             backgroundColor: green[400],
             borderColor: green[400],
           },
@@ -349,22 +336,22 @@ export const inputsCustomizations = {
       root: ({ theme }) => ({
         padding: "8px 12px",
         color: (theme.vars || theme).palette.text.primary,
-        borderRadius: (theme.vars || theme).shape.borderRadius,
-        border: `1px solid ${gray[300]}`,
-        backgroundColor: "#ffffff",
+        borderRadius: 10,
+        border: `1px solid ${gray[200]}`,
+        backgroundColor: "#FFFFFF",
         transition: "border-color 140ms ease, box-shadow 140ms ease",
         "&:hover": {
-          borderColor: gray[400],
+          borderColor: gray[300],
         },
         [`&.${outlinedInputClasses.focused}`]: {
-          boxShadow: `0 0 0 3px ${alpha(green[600], 0.16)}`,
-          borderColor: green[600],
+          boxShadow: `0 0 0 3px ${alpha(green[500], 0.16)}`,
+          borderColor: green[500],
         },
         ...theme.applyStyles("dark", {
-          backgroundColor: gray[900],
-          borderColor: gray[700],
+          backgroundColor: navy[950],
+          borderColor: alpha(gray[400], 0.22),
           "&:hover": {
-            borderColor: gray[500],
+            borderColor: alpha(gray[400], 0.4),
           },
           [`&.${outlinedInputClasses.focused}`]: {
             boxShadow: `0 0 0 3px ${alpha(green[400], 0.2)}`,
@@ -374,11 +361,11 @@ export const inputsCustomizations = {
         variants: [
           {
             props: { size: "small" },
-            style: { height: "2.25rem" },
+            style: { height: "2.35rem" },
           },
           {
             props: { size: "medium" },
-            style: { height: "2.625rem" },
+            style: { height: "2.65rem" },
           },
         ],
       }),

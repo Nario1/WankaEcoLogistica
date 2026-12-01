@@ -8,9 +8,10 @@ import MuiToolbar from "@mui/material/Toolbar";
 import { tabsClasses } from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import LocalShippingRoundedIcon from "@mui/icons-material/LocalShippingRounded";
+import EcoRoundedIcon from "@mui/icons-material/EnergySavingsLeafRounded";
 import SideMenuMobile from "./SideMenuMobile";
 import MenuButton from "./MenuButton";
+import NotificationBell from "./NotificationBell";
 import ColorModeIconDropdown from "../../shared-theme/ColorModeIconDropdown";
 
 const Toolbar = styled(MuiToolbar)({
@@ -43,7 +44,7 @@ export default function AppNavbar({ selected, onSelect, user, onLogout }) {
         display: { xs: "flex", md: "none" },
         boxShadow: 0,
         backdropFilter: "blur(10px)",
-        bgcolor: alpha(theme.palette.background.paper, 0.9),
+        bgcolor: alpha(theme.palette.background.paper, 0.92),
         backgroundImage: "none",
         borderBottom: "1px solid",
         borderColor: "divider",
@@ -73,9 +74,9 @@ export default function AppNavbar({ selected, onSelect, user, onLogout }) {
               noWrap
               sx={{
                 color: "text.primary",
-                fontSize: { xs: "1rem", sm: "1.25rem" },
+                fontSize: { xs: "1rem", sm: "1.2rem" },
                 fontWeight: 700,
-                maxWidth: { xs: "calc(100vw - 150px)", sm: "none" },
+                maxWidth: { xs: "calc(100vw - 180px)", sm: "none" },
                 overflow: "hidden",
                 textOverflow: "ellipsis",
               }}
@@ -83,6 +84,7 @@ export default function AppNavbar({ selected, onSelect, user, onLogout }) {
               WankaEcoLogística
             </Typography>
           </Stack>
+          <NotificationBell />
           <ColorModeIconDropdown />
           <MenuButton aria-label="Abrir menú" onClick={toggleDrawer(true)}>
             <MenuRoundedIcon />
@@ -119,12 +121,12 @@ export function CustomIcon() {
         justifyContent: "center",
         alignItems: "center",
         alignSelf: "center",
-        background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.primary.main} 100%)`,
-        color: theme.palette.primary.contrastText,
-        boxShadow: `0 4px 10px -2px ${alpha(theme.palette.primary.main, 0.4)}`,
+        background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+        color: "#FFFFFF",
+        boxShadow: `0 4px 10px -2px ${alpha(theme.palette.primary.main, 0.45)}`,
       })}
     >
-      <LocalShippingRoundedIcon color="inherit" sx={{ fontSize: "1.1rem" }} />
+      <EcoRoundedIcon color="inherit" sx={{ fontSize: "1.1rem" }} />
     </Box>
   );
 }

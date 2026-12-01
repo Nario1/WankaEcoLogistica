@@ -4,11 +4,17 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import Chip from "@mui/material/Chip";
+import Divider from "@mui/material/Divider";
+import Grid from "@mui/material/Grid";
+import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
 import LocalShippingRoundedIcon from "@mui/icons-material/LocalShippingRounded";
+import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
 import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
+import WarehouseRoundedIcon from "@mui/icons-material/WarehouseRounded";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { formatTime } from "../../utils/format";
@@ -18,6 +24,24 @@ const HUANCAYO_CENTER = [-12.0651, -75.2049];
 
 function popupHtml(title, lines) {
   return `<strong>${title}</strong><br/>${lines.join("<br/>")}`;
+}
+
+function createDepotIcon() {
+  return L.divIcon({
+    className: "",
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    html: `<div style="width:30px;height:30px;border-radius:50%;background:#142D45;color:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(20,45,69,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">D</div>`,
+  });
+}
+
+function createStopIcon(orderNumber) {
+  return L.divIcon({
+    className: "",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    html: `<div style="width:28px;height:28px;border-radius:50%;background:#16A36A;color:#fff;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(8,116,67,0.45);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${orderNumber}</div>`,
+  });
 }
 
 export default function RouteMap({ route, stops, navigation, loading }) {
@@ -65,23 +89,17 @@ export default function RouteMap({ route, stops, navigation, loading }) {
 
     if (nextRoad.length > 1) {
       L.polyline(nextRoad, {
-        color: "#047857",
+        color: "#087443",
         weight: 5,
-        opacity: 0.85,
+        opacity: 0.88,
       }).addTo(layers);
     }
 
     if (route) {
-      L.circleMarker(nextDepot, {
-        radius: 14,
-        color: "#ffffff",
-        weight: 3,
-        fillColor: "#ea580c",
-        fillOpacity: 1,
-      })
+      L.marker(nextDepot, { icon: createDepotIcon() })
         .bindPopup(
           popupHtml(DISPATCH_DEPOT.name, [
-            "Inicio de todas las rutas",
+            "Origen: local de despacho",
             `${DISPATCH_DEPOT.latitude}, ${DISPATCH_DEPOT.longitude}`,
           ]),
         )
@@ -89,15 +107,11 @@ export default function RouteMap({ route, stops, navigation, loading }) {
     }
 
     stops.forEach((stop, index) => {
-      L.circleMarker(nextStopPositions[index], {
-        radius: 12,
-        color: "#ffffff",
-        weight: 3,
-        fillColor: "#047857",
-        fillOpacity: 1,
+      L.marker(nextStopPositions[index], {
+        icon: createStopIcon(stop.deliveryOrder ?? index + 1),
       })
         .bindPopup(
-          popupHtml(`Parada ${stop.deliveryOrder}`, [
+          popupHtml(`Parada ${stop.deliveryOrder ?? index + 1}`, [
             stop.productName ?? "",
             stop.address ?? "",
             `${stop.weightKg} kg · ${formatTime(stop.windowStart)}-${formatTime(stop.windowEnd)}`,
@@ -134,10 +148,10 @@ export default function RouteMap({ route, stops, navigation, loading }) {
             </Typography>
             <Typography variant="caption" color="text.secondary">
               {loading
-                ? "Cargando paradas…"
+                ? "Preparando trazado y paradas…"
                 : route && stops.length
                   ? "La línea sigue calles transitables desde el local hasta las paradas en el orden calculado."
-                  : "Seleccione una ruta optimizada para visualizar sus paradas."}
+                  : "Seleccione una ruta optimizada para visualizar su recorrido y secuencia de paradas."}
             </Typography>
           </Box>
 
@@ -164,6 +178,7 @@ export default function RouteMap({ route, stops, navigation, loading }) {
                 variant="outlined"
               />
               <Chip
+                icon={<PlaceRoundedIcon />}
                 label={
                   stops.length === 1 ? "1 parada" : `${stops.length} paradas`
                 }
@@ -173,18 +188,181 @@ export default function RouteMap({ route, stops, navigation, loading }) {
           ) : null}
         </Stack>
 
-        <Box
-          ref={mapNodeRef}
-          role="region"
-          aria-label="Mapa de la ruta"
-          sx={{
-            height: { xs: 360, md: 480 },
-            borderRadius: 2.5,
-            overflow: "hidden",
-            border: 1,
-            borderColor: "divider",
-          }}
-        />
+        <Grid container spacing={2}>
+          <Grid
+            size={{
+              xs: 12,
+              lg: route && (stops.length > 0 || loading) ? 8 : 12,
+            }}
+          >
+            <Box sx={{ position: "relative" }}>
+              {loading && (
+                <Skeleton
+                  variant="rounded"
+                  width="100%"
+                  sx={{
+                    height: { xs: 360, md: 460 },
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 400,
+                  }}
+                />
+              )}
+              <Box
+                ref={mapNodeRef}
+                role="region"
+                aria-label="Mapa de la ruta"
+                sx={{
+                  height: { xs: 360, md: 460 },
+                  borderRadius: 2.5,
+                  overflow: "hidden",
+                  border: 1,
+                  borderColor: "divider",
+                }}
+              />
+            </Box>
+          </Grid>
+
+          {route && (stops.length > 0 || loading) && (
+            <Grid size={{ xs: 12, lg: 4 }}>
+              <Box
+                sx={{
+                  height: { lg: 460 },
+                  display: "flex",
+                  flexDirection: "column",
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: 2.5,
+                  p: 2,
+                  bgcolor: "background.default",
+                }}
+              >
+                <Typography
+                  variant="subtitle2"
+                  fontWeight={700}
+                  sx={{ mb: 1.5 }}
+                >
+                  Secuencia de paradas
+                </Typography>
+
+                {loading ? (
+                  <Stack spacing={1.25}>
+                    {[0, 1, 2, 3].map((idx) => (
+                      <Skeleton key={idx} variant="rounded" height={58} />
+                    ))}
+                  </Stack>
+                ) : (
+                  <Stack
+                    spacing={1}
+                    sx={{ overflowY: "auto", pr: 0.5, flex: 1 }}
+                  >
+                    <Stack
+                      direction="row"
+                      spacing={1.25}
+                      sx={(theme) => ({
+                        p: 1.25,
+                        borderRadius: 2,
+                        bgcolor: alpha(
+                          "#142D45",
+                          theme.palette.mode === "dark" ? 0.55 : 0.06,
+                        ),
+                        border: "1px solid",
+                        borderColor: "divider",
+                        alignItems: "center",
+                      })}
+                    >
+                      <Box
+                        sx={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: "50%",
+                          bgcolor: "#142D45",
+                          color: "#FFFFFF",
+                          display: "grid",
+                          placeItems: "center",
+                          fontSize: 11,
+                          fontWeight: 800,
+                          flexShrink: 0,
+                        }}
+                      >
+                        <WarehouseRoundedIcon sx={{ fontSize: 15 }} />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="caption" fontWeight={700}>
+                          Origen: {DISPATCH_DEPOT.name}
+                        </Typography>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: "block" }}
+                        >
+                          Punto de partida
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Divider />
+
+                    {stops.map((stop, idx) => (
+                      <Stack
+                        key={stop.id}
+                        direction="row"
+                        spacing={1.25}
+                        sx={{
+                          p: 1.25,
+                          borderRadius: 2,
+                          bgcolor: "background.paper",
+                          border: "1px solid",
+                          borderColor: "divider",
+                          alignItems: "flex-start",
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            width: 24,
+                            height: 24,
+                            borderRadius: "50%",
+                            bgcolor: "#16A36A",
+                            color: "#FFFFFF",
+                            display: "grid",
+                            placeItems: "center",
+                            fontSize: 12,
+                            fontWeight: 700,
+                            flexShrink: 0,
+                            mt: 0.2,
+                          }}
+                        >
+                          {stop.deliveryOrder ?? idx + 1}
+                        </Box>
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                          <Typography variant="body2" fontWeight={600} noWrap>
+                            {stop.productName || `Parada ${idx + 1}`}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            noWrap
+                            sx={{ display: "block" }}
+                          >
+                            {stop.address}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            color="primary.main"
+                            sx={{ fontWeight: 600 }}
+                          >
+                            {stop.weightKg} kg · {formatTime(stop.windowStart)}–
+                            {formatTime(stop.windowEnd)}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    ))}
+                  </Stack>
+                )}
+              </Box>
+            </Grid>
+          )}
+        </Grid>
 
         <Stack
           direction="row"
@@ -195,27 +373,40 @@ export default function RouteMap({ route, stops, navigation, loading }) {
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
             <Box
               sx={{
-                width: 10,
-                height: 10,
+                width: 12,
+                height: 12,
                 borderRadius: "50%",
-                bgcolor: "#ea580c",
+                bgcolor: "#142D45",
               }}
             />
             <Typography variant="caption" color="text.secondary">
-              Local de despacho
+              Origen (Local de despacho)
             </Typography>
           </Stack>
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
             <Box
               sx={{
-                width: 10,
-                height: 10,
+                width: 12,
+                height: 12,
                 borderRadius: "50%",
-                bgcolor: "#047857",
+                bgcolor: "#16A36A",
               }}
             />
             <Typography variant="caption" color="text.secondary">
-              Parada de entrega
+              Destinos ordenados (1…N)
+            </Typography>
+          </Stack>
+          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+            <Box
+              sx={{
+                width: 18,
+                height: 4,
+                borderRadius: 99,
+                bgcolor: "#087443",
+              }}
+            />
+            <Typography variant="caption" color="text.secondary">
+              Trazado vial real
             </Typography>
           </Stack>
         </Stack>

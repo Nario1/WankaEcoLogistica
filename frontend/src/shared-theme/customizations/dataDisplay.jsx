@@ -4,7 +4,7 @@ import { typographyClasses } from "@mui/material/Typography";
 import { buttonBaseClasses } from "@mui/material/ButtonBase";
 import { chipClasses } from "@mui/material/Chip";
 import { iconButtonClasses } from "@mui/material/IconButton";
-import { brand, gray, green, orange, red } from "../themePrimitives";
+import { brand, gray, green, navy, orange, red } from "../themePrimitives";
 
 export const dataDisplayCustomizations = {
   MuiList: {
@@ -21,9 +21,8 @@ export const dataDisplayCustomizations = {
     styleOverrides: {
       root: ({ theme }) => ({
         [`& .${svgIconClasses.root}`]: {
-          width: "1.125rem",
-          height: "1.125rem",
-          color: (theme.vars || theme).palette.text.secondary,
+          width: "1.15rem",
+          height: "1.15rem",
         },
         [`& .${typographyClasses.root}`]: {
           fontWeight: 500,
@@ -31,29 +30,13 @@ export const dataDisplayCustomizations = {
         [`& .${buttonBaseClasses.root}`]: {
           display: "flex",
           gap: 10,
-          padding: "8px 12px",
-          borderRadius: (theme.vars || theme).shape.borderRadius,
-          opacity: 0.85,
-          "&:hover": {
-            opacity: 1,
-            backgroundColor: alpha(green[700], 0.06),
-          },
-          "&.Mui-selected": {
-            opacity: 1,
-            backgroundColor: alpha(green[700], 0.12),
-            [`& .${svgIconClasses.root}`]: {
-              color: (theme.vars || theme).palette.primary.main,
-            },
-            "&:focus-visible": {
-              backgroundColor: alpha(green[700], 0.16),
-            },
-            "&:hover": {
-              backgroundColor: alpha(green[700], 0.16),
-            },
-          },
+          padding: "9px 12px",
+          borderRadius: 10,
           "&:focus-visible": {
-            backgroundColor: "transparent",
+            outline: `2px solid ${alpha(green[500], 0.55)}`,
+            outlineOffset: "2px",
           },
+          ...theme.applyStyles("dark", {}),
         },
       }),
     },
@@ -93,11 +76,11 @@ export const dataDisplayCustomizations = {
     styleOverrides: {
       root: ({ theme }) => ({
         "& .MuiTableCell-head": {
-          fontSize: "0.75rem",
+          fontSize: "0.72rem",
           fontWeight: 700,
-          letterSpacing: "0.04em",
+          letterSpacing: "0.05em",
           textTransform: "uppercase",
-          color: gray[600],
+          color: gray[500],
           backgroundColor: gray[50],
           borderBottom: `1px solid ${gray[200]}`,
           paddingTop: 12,
@@ -105,8 +88,8 @@ export const dataDisplayCustomizations = {
           whiteSpace: "nowrap",
           ...theme.applyStyles("dark", {
             color: gray[300],
-            backgroundColor: alpha(gray[900], 0.6),
-            borderBottomColor: alpha(gray[700], 0.6),
+            backgroundColor: navy[900],
+            borderBottomColor: alpha(gray[400], 0.16),
           }),
         },
       }),
@@ -115,27 +98,27 @@ export const dataDisplayCustomizations = {
   MuiTableRow: {
     styleOverrides: {
       root: ({ theme }) => ({
-        transition: "background-color 120ms ease",
+        transition: "background-color 140ms ease",
         "&:last-child td": {
           borderBottom: 0,
         },
         "&.MuiTableRow-hover:hover": {
-          backgroundColor: alpha(green[700], 0.035),
+          backgroundColor: alpha(green[500], 0.045),
         },
         "&.Mui-selected": {
-          backgroundColor: alpha(green[700], 0.075),
+          backgroundColor: alpha(green[50], 0.85),
           "&:hover": {
-            backgroundColor: alpha(green[700], 0.11),
+            backgroundColor: green[50],
           },
         },
         ...theme.applyStyles("dark", {
           "&.MuiTableRow-hover:hover": {
-            backgroundColor: alpha(green[400], 0.05),
+            backgroundColor: alpha(green[400], 0.06),
           },
           "&.Mui-selected": {
-            backgroundColor: alpha(green[400], 0.12),
+            backgroundColor: alpha(green[400], 0.14),
             "&:hover": {
-              backgroundColor: alpha(green[400], 0.16),
+              backgroundColor: alpha(green[400], 0.18),
             },
           },
         }),
@@ -145,12 +128,12 @@ export const dataDisplayCustomizations = {
   MuiTableCell: {
     styleOverrides: {
       root: ({ theme }) => ({
-        borderBottomColor: alpha(gray[200], 0.8),
-        paddingTop: 11,
-        paddingBottom: 11,
+        borderBottomColor: gray[200],
+        paddingTop: 12,
+        paddingBottom: 12,
         fontSize: "0.875rem",
         ...theme.applyStyles("dark", {
-          borderBottomColor: alpha(gray[700], 0.45),
+          borderBottomColor: alpha(gray[400], 0.14),
         }),
       }),
     },
@@ -173,12 +156,12 @@ export const dataDisplayCustomizations = {
               borderColor: gray[200],
               backgroundColor: gray[100],
               [`& .${chipClasses.label}`]: { color: gray[700] },
-              [`& .${chipClasses.icon}`]: { color: gray[600] },
+              [`& .${chipClasses.icon}`]: { color: gray[500] },
               ...theme.applyStyles("dark", {
-                borderColor: gray[700],
-                backgroundColor: gray[800],
+                borderColor: alpha(gray[400], 0.2),
+                backgroundColor: navy[900],
                 [`& .${chipClasses.label}`]: { color: gray[300] },
-                [`& .${chipClasses.icon}`]: { color: gray[300] },
+                [`& .${chipClasses.icon}`]: { color: gray[400] },
               }),
             },
           },
@@ -187,8 +170,8 @@ export const dataDisplayCustomizations = {
             style: {
               borderColor: green[200],
               backgroundColor: green[50],
-              [`& .${chipClasses.label}`]: { color: green[800] },
-              [`& .${chipClasses.icon}`]: { color: green[700] },
+              [`& .${chipClasses.label}`]: { color: green[700] },
+              [`& .${chipClasses.icon}`]: { color: green[500] },
               ...theme.applyStyles("dark", {
                 borderColor: green[700],
                 backgroundColor: alpha(green[900], 0.65),
@@ -202,8 +185,8 @@ export const dataDisplayCustomizations = {
             style: {
               borderColor: green[200],
               backgroundColor: green[50],
-              [`& .${chipClasses.label}`]: { color: green[800] },
-              [`& .${chipClasses.icon}`]: { color: green[700] },
+              [`& .${chipClasses.label}`]: { color: green[700] },
+              [`& .${chipClasses.icon}`]: { color: green[500] },
               ...theme.applyStyles("dark", {
                 borderColor: green[700],
                 backgroundColor: alpha(green[900], 0.65),
@@ -217,11 +200,11 @@ export const dataDisplayCustomizations = {
             style: {
               borderColor: brand[200],
               backgroundColor: brand[50],
-              [`& .${chipClasses.label}`]: { color: brand[700] },
-              [`& .${chipClasses.icon}`]: { color: brand[600] },
+              [`& .${chipClasses.label}`]: { color: brand[600] },
+              [`& .${chipClasses.icon}`]: { color: brand[500] },
               ...theme.applyStyles("dark", {
-                borderColor: brand[700],
-                backgroundColor: alpha(brand[900], 0.55),
+                borderColor: brand[600],
+                backgroundColor: alpha(brand[800], 0.55),
                 [`& .${chipClasses.label}`]: { color: brand[200] },
                 [`& .${chipClasses.icon}`]: { color: brand[300] },
               }),
@@ -232,7 +215,7 @@ export const dataDisplayCustomizations = {
             style: {
               borderColor: orange[200],
               backgroundColor: orange[50],
-              [`& .${chipClasses.label}`]: { color: orange[800] },
+              [`& .${chipClasses.label}`]: { color: orange[700] },
               [`& .${chipClasses.icon}`]: { color: orange[600] },
               ...theme.applyStyles("dark", {
                 borderColor: orange[700],

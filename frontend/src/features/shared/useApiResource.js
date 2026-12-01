@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { apiRequest, formatApiError } from "../../api/client";
+import { apiRequest } from "../../api/client";
 import {
   getCachedResource,
   invalidateResourceCache,
   setCachedResource,
 } from "../../api/resourceCache";
 import { useAuth } from "../../auth/AuthContext";
+import { classifyApiError, useNotify } from "./notificationContext";
 
 const DEFAULT_LIMIT = 12;
 const LIST_TTL_MS = 60_000;
@@ -15,40 +16,62 @@ function buildPath(path, page, limit) {
   return `${path}${separator}page=${page}&limit=${limit}`;
 }
 
+function normalizePayload(payload, limit) {
+  if (Array.isArray(payload)) {
+    return {
+      items: payload,
+      pagination: {
+        total: payload.length,
+        page: 1,
+        limit: payload.length || limit,
+        totalPages: payload.length ? 1 : 0,
+      },
+    };
+  }
+  return {
+    items: payload?.items ?? [],
+    pagination: payload?.pagination ?? {
+      total: 0,
+      page: 1,
+      limit,
+      totalPages: 0,
+    },
+  };
+}
+
 export function useApiResource(path, { limit = DEFAULT_LIMIT } = {}) {
   const { session, logout } = useAuth();
-  const [items, setItems] = useState([]);
-  const [pagination, setPagination] = useState({
-    total: 0,
-    page: 1,
-    limit,
-    totalPages: 0,
-  });
+  const notify = useNotify();
+  const initialRequestPath = buildPath(path, 1, limit);
+  const initialCached = getCachedResource(
+    initialRequestPath,
+    session.token,
+    LIST_TTL_MS,
+  );
+  const initialNormalized = initialCached
+    ? normalizePayload(initialCached, limit)
+    : null;
+
+  const [items, setItems] = useState(() => initialNormalized?.items ?? []);
+  const [pagination, setPagination] = useState(
+    () =>
+      initialNormalized?.pagination ?? {
+        total: 0,
+        page: 1,
+        limit,
+        totalPages: 0,
+      },
+  );
   const [page, setPage] = useState(1);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [errorKind, setErrorKind] = useState("none");
+  const [loading, setLoading] = useState(() => !initialNormalized);
 
   const applyPayload = useCallback(
     (payload) => {
-      if (Array.isArray(payload)) {
-        setItems(payload);
-        setPagination({
-          total: payload.length,
-          page: 1,
-          limit: payload.length || limit,
-          totalPages: payload.length ? 1 : 0,
-        });
-        return;
-      }
-      setItems(payload?.items ?? []);
-      setPagination(
-        payload?.pagination ?? {
-          total: 0,
-          page: 1,
-          limit,
-          totalPages: 0,
-        },
-      );
+      const normalized = normalizePayload(payload, limit);
+      setItems(normalized.items);
+      setPagination(normalized.pagination);
     },
     [limit],
   );
@@ -67,6 +90,7 @@ export function useApiResource(path, { limit = DEFAULT_LIMIT } = {}) {
           setPage(nextPage);
           setLoading(false);
           setError("");
+          setErrorKind("none");
           return cached;
         }
       }
@@ -85,19 +109,24 @@ export function useApiResource(path, { limit = DEFAULT_LIMIT } = {}) {
     async (nextPage = page) => {
       setLoading(true);
       setError("");
+      setErrorKind("none");
       try {
         await fetchPage(nextPage, { force: true });
       } catch (requestError) {
+        const classified = classifyApiError(requestError);
         if (requestError.status === 401) {
+          notify.warning(classified.message);
           logout();
           return;
         }
-        setError(formatApiError(requestError));
+        setError(classified.message);
+        setErrorKind(classified.kind);
+        notify.error(classified.message);
       } finally {
         setLoading(false);
       }
     },
-    [fetchPage, logout, page],
+    [fetchPage, logout, notify, page],
   );
 
   useEffect(() => {
@@ -105,55 +134,78 @@ export function useApiResource(path, { limit = DEFAULT_LIMIT } = {}) {
     const requestPath = buildPath(path, 1, limit);
     const cached = getCachedResource(requestPath, session.token, LIST_TTL_MS);
     if (cached != null) {
-      applyPayload(cached);
-      setPage(1);
-      setLoading(false);
-      setError("");
+      Promise.resolve().then(() => {
+        if (!active) return;
+        applyPayload(cached);
+        setPage(1);
+        setLoading(false);
+        setError("");
+        setErrorKind("none");
+      });
       return () => {
         active = false;
       };
     }
 
-    setLoading(true);
-    apiRequest(requestPath, { token: session.token })
+    Promise.resolve()
+      .then(() => {
+        if (!active) return null;
+        setLoading(true);
+        setError("");
+        setErrorKind("none");
+        return apiRequest(requestPath, { token: session.token });
+      })
       .then((payload) => {
-        if (!active) return;
+        if (!active || payload == null) return;
         setCachedResource(requestPath, session.token, payload);
         applyPayload(payload);
         setPage(1);
       })
       .catch((requestError) => {
+        if (!active) return;
+        const classified = classifyApiError(requestError);
         if (requestError.status === 401) {
+          notify.warning(classified.message);
           logout();
           return;
         }
-        if (active) setError(formatApiError(requestError));
+        setError(classified.message);
+        setErrorKind(classified.kind);
       })
       .finally(() => {
         if (active) setLoading(false);
       });
+
     return () => {
       active = false;
     };
-  }, [applyPayload, limit, logout, path, session.token]);
+  }, [applyPayload, limit, logout, notify, path, session.token]);
 
-  async function mutate(method, suffix, body) {
+  async function mutate(method, suffix, body, successMessage) {
     setError("");
+    setErrorKind("none");
     try {
       const result = await apiRequest(`${path}${suffix}`, {
         method,
         token: session.token,
-        body: JSON.stringify(body),
+        body: body !== undefined ? JSON.stringify(body) : undefined,
       });
       invalidateResourceCache(path, session.token);
+      if (successMessage) {
+        notify.success(successMessage);
+      }
       await load(page);
       return result;
     } catch (requestError) {
+      const classified = classifyApiError(requestError);
       if (requestError.status === 401) {
+        notify.warning(classified.message);
         logout();
         throw requestError;
       }
-      setError(formatApiError(requestError));
+      setError(classified.message);
+      setErrorKind(classified.kind);
+      notify.error(classified.message);
       throw requestError;
     }
   }
@@ -167,6 +219,7 @@ export function useApiResource(path, { limit = DEFAULT_LIMIT } = {}) {
       return load(next);
     },
     error,
+    errorKind,
     loading,
     load,
     mutate,

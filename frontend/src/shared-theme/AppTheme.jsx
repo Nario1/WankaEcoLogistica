@@ -1,5 +1,6 @@
 import * as React from "react";
 import PropTypes from "prop-types";
+import GlobalStyles from "@mui/material/GlobalStyles";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 import { inputsCustomizations } from "./customizations/inputs";
@@ -15,12 +16,11 @@ function AppTheme(props) {
     return disableCustomTheme
       ? {}
       : createTheme({
-          // For more details about CSS variables configuration, see https://mui.com/material-ui/customization/css-theme-variables/configuration/
           cssVariables: {
             colorSchemeSelector: "data-mui-color-scheme",
             cssVarPrefix: "template",
           },
-          colorSchemes, // Recently added in v6 for building light & dark mode app, see https://mui.com/material-ui/customization/palette/#color-schemes
+          colorSchemes,
           typography,
           shadows,
           shape,
@@ -34,11 +34,31 @@ function AppTheme(props) {
           },
         });
   }, [disableCustomTheme, themeComponents]);
+
   if (disableCustomTheme) {
     return <React.Fragment>{children}</React.Fragment>;
   }
+
   return (
-    <ThemeProvider theme={theme} defaultMode="light" disableTransitionOnChange>
+    <ThemeProvider
+      theme={theme}
+      defaultMode="light"
+      modeStorageKey="wanka-theme-mode"
+      colorSchemeStorageKey="wanka-color-scheme"
+      disableTransitionOnChange
+    >
+      <GlobalStyles
+        styles={{
+          "@media (prefers-reduced-motion: reduce)": {
+            "*, *::before, *::after": {
+              animationDuration: "0.01ms !important",
+              animationIterationCount: "1 !important",
+              transitionDuration: "0.01ms !important",
+              scrollBehavior: "auto !important",
+            },
+          },
+        }}
+      />
       {children}
     </ThemeProvider>
   );
@@ -46,9 +66,6 @@ function AppTheme(props) {
 
 AppTheme.propTypes = {
   children: PropTypes.node,
-  /**
-   * This is for the docs site. You can ignore it or remove it.
-   */
   disableCustomTheme: PropTypes.bool,
   themeComponents: PropTypes.object,
 };

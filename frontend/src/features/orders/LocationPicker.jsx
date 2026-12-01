@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -45,19 +45,28 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
   const parsedLatitude = Number(latitude);
   const parsedLongitude = Number(longitude);
   const hasPosition = isValidPoint(latitude, longitude);
-  const position = hasPosition ? [parsedLatitude, parsedLongitude] : null;
+  const position = useMemo(
+    () => (hasPosition ? [parsedLatitude, parsedLongitude] : null),
+    [hasPosition, parsedLatitude, parsedLongitude],
+  );
   const manual = mode === "points";
-  const line = manual
-    ? manualStart && position
-      ? [manualStart, position]
-      : null
-    : position
-      ? [DEPOT, position]
-      : null;
+  const line = useMemo(
+    () =>
+      manual
+        ? manualStart && position
+          ? [manualStart, position]
+          : null
+        : position
+          ? [DEPOT, position]
+          : null,
+    [manual, manualStart, position],
+  );
 
-  onChangeRef.current = onChange;
-  modeRef.current = mode;
-  manualStartRef.current = manualStart;
+  useEffect(() => {
+    onChangeRef.current = onChange;
+    modeRef.current = mode;
+    manualStartRef.current = manualStart;
+  }, [manualStart, mode, onChange]);
 
   useEffect(() => {
     if (!mapNodeRef.current || mapRef.current) return undefined;
@@ -103,10 +112,10 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
 
     if (!manual) {
       L.circleMarker(DEPOT, {
-        radius: 8,
+        radius: 9,
         color: "#ffffff",
-        weight: 2,
-        fillColor: "#2e7d32",
+        weight: 2.5,
+        fillColor: "#16A36A",
         fillOpacity: 1,
       })
         .bindPopup("Inicio: local de despacho")
@@ -115,10 +124,10 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
 
     if (manual && manualStart) {
       L.circleMarker(manualStart, {
-        radius: 8,
+        radius: 9,
         color: "#ffffff",
-        weight: 2,
-        fillColor: "#2e7d32",
+        weight: 2.5,
+        fillColor: "#16A36A",
         fillOpacity: 1,
       })
         .bindPopup("Inicio marcado")
@@ -127,7 +136,7 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
 
     if (line) {
       L.polyline(line, {
-        color: "#1976d2",
+        color: "#2675B8",
         weight: 3,
         dashArray: "6 8",
       }).addTo(layers);
@@ -138,14 +147,15 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
         radius: 11,
         color: "#ffffff",
         weight: 3,
-        fillColor: "#1976d2",
+        fillColor: "#2675B8",
         fillOpacity: 1,
       })
         .bindPopup("Destino de la entrega")
         .addTo(layers);
     }
 
-    const points = line ?? (manualStart ? [manualStart] : manual ? [] : [DEPOT]);
+    const points =
+      line ?? (manualStart ? [manualStart] : manual ? [] : [DEPOT]);
     if (points.length > 1) {
       map.fitBounds(points, { padding: [36, 36], maxZoom: 14 });
     } else if (position) {
@@ -190,18 +200,26 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
   }
 
   return (
-    <Box>
+    <Box
+      sx={{
+        p: 2,
+        borderRadius: 2.5,
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.default",
+      }}
+    >
       <Stack
         direction={{ xs: "column", sm: "row" }}
         gap={1}
         sx={{
           justifyContent: "space-between",
           alignItems: { sm: "center" },
-          mb: 1,
+          mb: 1.5,
         }}
       >
         <Box>
-          <Typography fontWeight={600}>Inicio y destino</Typography>
+          <Typography fontWeight={700}>Inicio y destino en mapa</Typography>
           <Typography variant="body2" color="text.secondary">
             {manual
               ? "Primer clic: inicio. Segundo clic: destino. Otro clic mueve el destino."
@@ -225,6 +243,7 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
           </Button>
         </Stack>
       </Stack>
+
       <ToggleButtonGroup
         exclusive
         size="small"
@@ -235,52 +254,84 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
           setManualStart(null);
           setMode(value);
         }}
-        sx={{ mb: 1 }}
+        sx={{ mb: 1.5 }}
       >
         <ToggleButton value="depot">Desde el local</ToggleButton>
         <ToggleButton value="points">Punto a punto</ToggleButton>
       </ToggleButtonGroup>
+
       {locationError && (
-        <Alert severity="warning" sx={{ mb: 1 }}>
+        <Alert severity="warning" sx={{ mb: 1.5 }}>
           {locationError}
         </Alert>
       )}
+
       <Box
         ref={mapNodeRef}
         sx={{
-          height: 320,
+          height: 310,
           borderRadius: 2,
           overflow: "hidden",
           border: 1,
           borderColor: "divider",
         }}
       />
-      <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
-        <Typography variant="caption" color="text.secondary">
-          {manual ? "Verde: inicio" : "Verde: inicio fijo"}
-        </Typography>
-        <Typography variant="caption" color="text.secondary">
-          Azul: destino
-        </Typography>
+
+      <Stack
+        direction="row"
+        spacing={2.5}
+        sx={{ mt: 1.25, alignItems: "center" }}
+      >
+        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+          <Box
+            sx={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              bgcolor: "#16A36A",
+            }}
+          />
+          <Typography variant="caption" color="text.secondary">
+            {manual ? "Inicio" : "Local de despacho"}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+          <Box
+            sx={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              bgcolor: "#2675B8",
+            }}
+          />
+          <Typography variant="caption" color="text.secondary">
+            Destino de entrega
+          </Typography>
+        </Stack>
       </Stack>
+
       {manual && manualStart && !position && (
-        <Alert severity="info" sx={{ mt: 1 }}>
+        <Alert severity="info" sx={{ mt: 1.5 }}>
           Inicio marcado. Haga clic en el mapa para marcar el destino.
         </Alert>
       )}
       {position ? (
-        <Alert severity="success" sx={{ mt: 1 }}>
-          Destino listo. Punto seleccionado: {parsedLatitude.toFixed(6)},{" "}
-          {parsedLongitude.toFixed(6)}.{" "}
+        <Alert severity="success" sx={{ mt: 1.5 }}>
+          Destino listo ({parsedLatitude.toFixed(6)},{" "}
+          {parsedLongitude.toFixed(6)}).{" "}
           {manual
             ? manualStart
               ? "El recorrido va del punto verde al azul. Guarde el pedido para cerrar."
               : "Haga clic para marcar el inicio del recorrido."
-            : "No hace falta un segundo clic: el recorrido sale del local de despacho. Guarde el pedido para cerrar."}
+            : "El recorrido sale del local de despacho. Guarde el pedido para confirmar."}
         </Alert>
       ) : (
         !manualStart && (
-          <Typography variant="caption" color="text.secondary">
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: "block", mt: 1 }}
+          >
             {manual
               ? "Haga clic en el mapa para marcar el inicio."
               : "Haga clic en el mapa para marcar el destino."}

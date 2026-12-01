@@ -1,5 +1,5 @@
 import { alpha } from "@mui/material/styles";
-import { brand, gray, green, orange, red } from "../themePrimitives";
+import { brand, gray, green, navy, orange, red } from "../themePrimitives";
 
 export const feedbackCustomizations = {
   MuiAlert: {
@@ -16,10 +16,10 @@ export const feedbackCustomizations = {
             style: {
               backgroundColor: brand[50],
               borderColor: alpha(brand[500], 0.3),
-              "& .MuiAlert-icon": { color: brand[600] },
+              "& .MuiAlert-icon": { color: brand[500] },
               ...theme.applyStyles("dark", {
-                backgroundColor: alpha(brand[900], 0.45),
-                borderColor: alpha(brand[400], 0.3),
+                backgroundColor: alpha(brand[800], 0.55),
+                borderColor: alpha(brand[400], 0.35),
                 "& .MuiAlert-icon": { color: brand[300] },
               }),
             },
@@ -28,7 +28,7 @@ export const feedbackCustomizations = {
             props: { severity: "success" },
             style: {
               backgroundColor: green[50],
-              borderColor: alpha(green[600], 0.3),
+              borderColor: alpha(green[500], 0.35),
               "& .MuiAlert-icon": { color: green[700] },
               ...theme.applyStyles("dark", {
                 backgroundColor: alpha(green[900], 0.55),
@@ -68,22 +68,25 @@ export const feedbackCustomizations = {
     },
   },
   MuiDialog: {
+    defaultProps: {
+      transitionDuration: 200,
+    },
     styleOverrides: {
       root: ({ theme }) => ({
         "& .MuiBackdrop-root": {
           backdropFilter: "blur(4px)",
-          backgroundColor: alpha(gray[900], 0.45),
+          backgroundColor: alpha(navy[950], 0.48),
         },
         "& .MuiDialog-paper": {
           borderRadius: 16,
           border: "1px solid",
           borderColor: (theme.vars || theme).palette.divider,
-          backgroundColor: "#ffffff",
+          backgroundColor: "#FFFFFF",
           backgroundImage: "none",
-          boxShadow: "0 24px 60px -12px rgba(6, 78, 59, 0.22)",
+          boxShadow: "0 24px 60px -12px rgba(20, 45, 69, 0.25)",
           ...theme.applyStyles("dark", {
-            backgroundColor: "#121d18",
-            boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.7)",
+            backgroundColor: "#101E2C",
+            boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.72)",
           }),
         },
       }),
@@ -113,7 +116,21 @@ export const feedbackCustomizations = {
         borderRadius: 999,
         backgroundColor: gray[200],
         ...theme.applyStyles("dark", {
-          backgroundColor: gray[800],
+          backgroundColor: alpha(gray[400], 0.16),
+        }),
+      }),
+    },
+  },
+  MuiSkeleton: {
+    defaultProps: {
+      animation: "wave",
+    },
+    styleOverrides: {
+      root: ({ theme }) => ({
+        borderRadius: 10,
+        backgroundColor: alpha(gray[300], 0.45),
+        ...theme.applyStyles("dark", {
+          backgroundColor: alpha(gray[400], 0.14),
         }),
       }),
     },

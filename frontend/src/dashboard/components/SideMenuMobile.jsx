@@ -2,12 +2,21 @@ import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
 import Drawer, { drawerClasses } from "@mui/material/Drawer";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import MenuContent from "./MenuContent";
+import SelectContent from "./SelectContent";
+
+const ROLE_LABELS = {
+  ADMIN: "Administrador",
+  OPERATOR: "Operador",
+  DRIVER: "Conductor",
+  AUDITOR: "Auditor",
+};
 
 function initials(name) {
   return String(name || "")
@@ -36,7 +45,8 @@ function SideMenuMobile({
         zIndex: (theme) => theme.zIndex.drawer + 1,
         [`& .${drawerClasses.paper}`]: {
           backgroundImage: "none",
-          backgroundColor: "background.paper",
+          backgroundColor: "#142D45",
+          color: "#F1F5F9",
         },
       }}
     >
@@ -47,14 +57,19 @@ function SideMenuMobile({
           height: "100%",
         }}
       >
+        <Box sx={{ p: 2 }}>
+          <SelectContent darkSidebar />
+        </Box>
+        <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.1)" }} />
+
         <Stack direction="row" sx={{ p: 2, gap: 1.5, alignItems: "center" }}>
           <Avatar
             alt={user.name}
             sx={{
-              width: 36,
-              height: 36,
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
+              width: 38,
+              height: 38,
+              bgcolor: "#16A36A",
+              color: "#FFFFFF",
               fontSize: 13,
               fontWeight: 700,
             }}
@@ -67,21 +82,32 @@ function SideMenuMobile({
               variant="subtitle2"
               fontWeight={700}
               noWrap
+              sx={{ color: "#FFFFFF" }}
             >
               {user.name}
             </Typography>
             <Typography
               variant="caption"
-              color="text.secondary"
               noWrap
-              sx={{ display: "block" }}
+              sx={{ color: "rgba(226, 232, 240, 0.72)", display: "block" }}
             >
               {user.email}
             </Typography>
+            <Chip
+              size="small"
+              label={ROLE_LABELS[user.role] ?? user.role}
+              sx={{
+                mt: 0.5,
+                height: 19,
+                bgcolor: "rgba(22, 163, 106, 0.22)",
+                borderColor: "rgba(22, 163, 106, 0.45)",
+                "& .MuiChip-label": { color: "#9BE2BE", fontSize: "0.65rem" },
+              }}
+            />
           </Box>
         </Stack>
-        <Divider />
-        <Stack sx={{ flexGrow: 1 }}>
+        <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.1)" }} />
+        <Stack sx={{ flexGrow: 1, overflowY: "auto" }}>
           <MenuContent
             selected={selected}
             onSelect={(page) => {
@@ -89,9 +115,10 @@ function SideMenuMobile({
               toggleDrawer(false)();
             }}
             role={user.role}
+            darkSidebar
           />
-          <Divider />
         </Stack>
+        <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.1)" }} />
         <Stack sx={{ p: 2 }}>
           <Button
             variant="outlined"
@@ -99,6 +126,16 @@ function SideMenuMobile({
             fullWidth
             startIcon={<LogoutRoundedIcon />}
             onClick={onLogout}
+            sx={{
+              borderColor: "rgba(239, 68, 68, 0.55)",
+              color: "#FCA5A5",
+              bgcolor: "rgba(239, 68, 68, 0.1)",
+              "&:hover": {
+                bgcolor: "rgba(239, 68, 68, 0.2)",
+                borderColor: "#EF4444",
+                color: "#FFFFFF",
+              },
+            }}
           >
             Cerrar sesión
           </Button>

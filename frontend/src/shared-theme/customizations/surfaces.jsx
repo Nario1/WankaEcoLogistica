@@ -1,5 +1,5 @@
 import { alpha } from "@mui/material/styles";
-import { gray, green } from "../themePrimitives";
+import { gray, navy } from "../themePrimitives";
 
 export const surfacesCustomizations = {
   MuiAccordion: {
@@ -35,11 +35,11 @@ export const surfacesCustomizations = {
     styleOverrides: {
       root: ({ theme }) => ({
         border: "none",
-        borderRadius: 8,
+        borderRadius: 10,
         "&:hover": { backgroundColor: gray[50] },
         "&:focus-visible": { backgroundColor: "transparent" },
         ...theme.applyStyles("dark", {
-          "&:hover": { backgroundColor: gray[800] },
+          "&:hover": { backgroundColor: navy[800] },
         }),
       }),
     },
@@ -60,15 +60,15 @@ export const surfacesCustomizations = {
         padding: 20,
         gap: 16,
         transition:
-          "border-color 150ms ease, box-shadow 180ms ease, transform 180ms ease",
-        backgroundColor: "#ffffff",
+          "border-color 180ms ease, box-shadow 200ms ease, transform 200ms ease",
+        backgroundColor: "#FFFFFF",
         borderRadius: 14,
-        border: `1px solid ${alpha(gray[300], 0.7)}`,
+        border: `1px solid ${gray[200]}`,
         boxShadow:
-          "0 1px 2px rgba(6, 78, 59, 0.04), 0 8px 24px -10px rgba(6, 78, 59, 0.08)",
+          "0 1px 2px rgba(20, 45, 69, 0.04), 0 8px 22px -10px rgba(20, 45, 69, 0.07)",
         ...theme.applyStyles("dark", {
-          backgroundColor: "#121d18",
-          borderColor: alpha(green[400], 0.14),
+          backgroundColor: "#101E2C",
+          borderColor: alpha(gray[400], 0.16),
           boxShadow: "0 8px 24px -8px rgba(0, 0, 0, 0.55)",
         }),
         variants: [
@@ -79,9 +79,9 @@ export const surfacesCustomizations = {
             style: {
               border: `1px solid ${(theme.vars || theme).palette.divider}`,
               boxShadow: "none",
-              background: "#ffffff",
+              background: "#FFFFFF",
               ...theme.applyStyles("dark", {
-                background: alpha("#121d18", 0.7),
+                background: "#101E2C",
               }),
             },
           },

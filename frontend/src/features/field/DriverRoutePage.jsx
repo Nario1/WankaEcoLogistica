@@ -9,9 +9,11 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import WifiOffRoundedIcon from "@mui/icons-material/WifiOffRounded";
 import WifiRoundedIcon from "@mui/icons-material/WifiRounded";
-import { apiRequest, formatApiError } from "../../api/client";
+import { apiRequest } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import RouteMap from "../routes/RouteMap";
+import StateNotice from "../shared/StateNotice";
+import { classifyApiError, useNotify } from "../shared/notificationContext";
 import { formatDateTime } from "../../utils/format";
 import {
   clearPendingFieldSync,
@@ -40,6 +42,7 @@ function useOnlineStatus() {
 
 export default function DriverRoutePage() {
   const { session } = useAuth();
+  const notify = useNotify();
   const online = useOnlineStatus();
   const [routes, setRoutes] = useState([]);
   const [selectedId, setSelectedId] = useState("");
@@ -47,6 +50,7 @@ export default function DriverRoutePage() {
   const [navigation, setNavigation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState("none");
   const [fromCache, setFromCache] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
   const selected = routes.find((route) => route.id === selectedId) ?? null;
@@ -66,6 +70,7 @@ export default function DriverRoutePage() {
   const loadRoutes = useCallback(async () => {
     setLoading(true);
     setError("");
+    setErrorKind("none");
     try {
       const items = await apiRequest("/routes/mine", {
         token: session.token,
@@ -81,7 +86,9 @@ export default function DriverRoutePage() {
       });
     } catch (requestError) {
       if (!applyCache()) {
-        setError(formatApiError(requestError));
+        const classified = classifyApiError(requestError);
+        setError(classified.message);
+        setErrorKind(classified.kind);
         setRoutes([]);
       } else {
         setError("");
@@ -117,6 +124,7 @@ export default function DriverRoutePage() {
     void (async () => {
       setLoading(true);
       setError("");
+      setErrorKind("none");
       try {
         const [nextStops, nextNavigation] = await Promise.all([
           apiRequest(`/routes/${selectedId}/stops`, { token: session.token }),
@@ -137,7 +145,9 @@ export default function DriverRoutePage() {
       } catch (requestError) {
         if (cancelled) return;
         if (!applyCache()) {
-          setError(formatApiError(requestError));
+          const classified = classifyApiError(requestError);
+          setError(classified.message);
+          setErrorKind(classified.kind);
           setStops([]);
           setNavigation(null);
         }
@@ -164,12 +174,15 @@ export default function DriverRoutePage() {
       );
       clearPendingFieldSync(cacheKey);
       await loadRoutes();
-      if (!cancelled) setSyncMessage("Cambios pendientes sincronizados.");
+      if (!cancelled) {
+        setSyncMessage("Cambios pendientes sincronizados.");
+        notify.success("Cambios pendientes sincronizados.");
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [cacheKey, loadRoutes, online]);
+  }, [cacheKey, loadRoutes, notify, online]);
 
   return (
     <Box sx={{ width: "100%", maxWidth: 1600 }}>
@@ -214,12 +227,25 @@ export default function DriverRoutePage() {
             {syncMessage}
           </Alert>
         )}
-        {error && <Alert severity="error">{error}</Alert>}
+        {error && (
+          <StateNotice
+            kind={
+              errorKind === "network"
+                ? "network"
+                : errorKind === "server"
+                  ? "server"
+                  : "error"
+            }
+            message={error}
+            onRetry={loadRoutes}
+          />
+        )}
         {!loading && !routes.length && !error && (
-          <Alert severity="info">
-            No tiene rutas asignadas. El planificador debe vincularlo a una ruta
-            optimizada.
-          </Alert>
+          <StateNotice
+            kind="empty"
+            title="Sin rutas asignadas"
+            message="No tiene rutas asignadas. El planificador debe vincularlo a una ruta optimizada."
+          />
         )}
         {!!routes.length && (
           <Card sx={{ p: 2 }}>

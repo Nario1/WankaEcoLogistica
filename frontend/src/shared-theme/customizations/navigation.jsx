@@ -7,7 +7,7 @@ import { menuItemClasses } from "@mui/material/MenuItem";
 import { selectClasses } from "@mui/material/Select";
 import { tabClasses } from "@mui/material/Tab";
 import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
-import { gray, brand, green } from "../themePrimitives";
+import { brand, gray, green, navy } from "../themePrimitives";
 
 export const navigationCustomizations = {
   MuiMenuItem: {
@@ -19,14 +19,14 @@ export const navigationCustomizations = {
           backgroundColor: "transparent",
         },
         [`&.${menuItemClasses.selected}`]: {
-          backgroundColor: alpha(green[700], 0.1),
-          color: green[800],
+          backgroundColor: green[50],
+          color: green[700],
           fontWeight: 600,
           [`&.${menuItemClasses.focusVisible}`]: {
-            backgroundColor: alpha(green[700], 0.16),
+            backgroundColor: green[100],
           },
           ...theme.applyStyles("dark", {
-            backgroundColor: alpha(green[400], 0.15),
+            backgroundColor: alpha(green[400], 0.16),
             color: green[200],
           }),
         },
@@ -34,6 +34,9 @@ export const navigationCustomizations = {
     },
   },
   MuiMenu: {
+    defaultProps: {
+      transitionDuration: 150,
+    },
     styleOverrides: {
       list: {
         gap: "2px",
@@ -46,17 +49,17 @@ export const navigationCustomizations = {
         borderRadius: 12,
         border: `1px solid ${(theme.vars || theme).palette.divider}`,
         backgroundImage: "none",
-        background: "#ffffff",
+        background: "#FFFFFF",
         boxShadow:
-          "0 4px 20px rgba(6, 78, 59, 0.1), 0 1px 3px rgba(6, 78, 59, 0.06)",
+          "0 6px 22px rgba(20, 45, 69, 0.12), 0 1px 3px rgba(20, 45, 69, 0.06)",
         [`& .${buttonBaseClasses.root}`]: {
           "&.Mui-selected": {
-            backgroundColor: alpha(green[700], 0.1),
+            backgroundColor: green[50],
           },
         },
         ...theme.applyStyles("dark", {
-          background: "#121d18",
-          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.6)",
+          background: "#101E2C",
+          boxShadow: "0 12px 30px rgba(0, 0, 0, 0.65)",
         }),
       }),
     },
@@ -69,27 +72,27 @@ export const navigationCustomizations = {
     },
     styleOverrides: {
       root: ({ theme }) => ({
-        borderRadius: (theme.vars || theme).shape.borderRadius,
+        borderRadius: 10,
         border: "1px solid",
-        borderColor: gray[300],
-        backgroundColor: "#ffffff",
+        borderColor: gray[200],
+        backgroundColor: "#FFFFFF",
         "&:hover": {
-          borderColor: gray[400],
-          backgroundColor: "#ffffff",
+          borderColor: gray[300],
+          backgroundColor: "#FFFFFF",
         },
         [`&.${selectClasses.focused}`]: {
           outlineOffset: 0,
-          borderColor: green[600],
+          borderColor: green[500],
         },
         "&:before, &:after": {
           display: "none",
         },
         ...theme.applyStyles("dark", {
-          borderColor: gray[700],
-          backgroundColor: gray[900],
+          borderColor: alpha(gray[400], 0.22),
+          backgroundColor: navy[950],
           "&:hover": {
-            borderColor: gray[500],
-            backgroundColor: gray[900],
+            borderColor: alpha(gray[400], 0.4),
+            backgroundColor: navy[950],
           },
           [`&.${selectClasses.focused}`]: {
             borderColor: green[400],
@@ -103,7 +106,7 @@ export const navigationCustomizations = {
           display: "flex",
           alignItems: "center",
           "&:focus-visible": {
-            backgroundColor: gray[900],
+            backgroundColor: navy[950],
           },
         }),
       }),
@@ -152,18 +155,18 @@ export const navigationCustomizations = {
   MuiPaginationItem: {
     styleOverrides: {
       root: ({ theme }) => ({
-        borderRadius: 8,
+        borderRadius: 10,
         fontWeight: 600,
         "&.Mui-selected": {
-          color: "#ffffff",
-          backgroundColor: green[700],
+          color: "#FFFFFF",
+          backgroundColor: green[500],
           "&:hover": {
-            backgroundColor: green[800],
+            backgroundColor: green[700],
           },
         },
         ...theme.applyStyles("dark", {
           "&.Mui-selected": {
-            color: "#052e16",
+            color: "#052E16",
             backgroundColor: green[400],
             "&:hover": {
               backgroundColor: green[300],
@@ -178,91 +181,37 @@ export const navigationCustomizations = {
       root: { minHeight: "fit-content" },
       indicator: ({ theme }) => ({
         backgroundColor: (theme.vars || theme).palette.primary.main,
+        height: 2.5,
+        borderRadius: 99,
       }),
     },
   },
   MuiTab: {
     styleOverrides: {
       root: ({ theme }) => ({
-        padding: "6px 12px",
-        marginBottom: "8px",
+        padding: "8px 14px",
         textTransform: "none",
         minWidth: "fit-content",
         minHeight: "fit-content",
+        fontWeight: 600,
         color: (theme.vars || theme).palette.text.secondary,
-        borderRadius: (theme.vars || theme).shape.borderRadius,
-        border: "1px solid",
-        borderColor: "transparent",
+        borderRadius: 10,
         ":hover": {
           color: (theme.vars || theme).palette.text.primary,
-          backgroundColor: gray[100],
-          borderColor: gray[200],
+          backgroundColor: alpha(green[500], 0.06),
         },
         [`&.${tabClasses.selected}`]: {
-          color: green[800],
-          fontWeight: 600,
+          color: green[700],
         },
         ...theme.applyStyles("dark", {
           ":hover": {
             color: (theme.vars || theme).palette.text.primary,
-            backgroundColor: gray[800],
-            borderColor: gray[700],
+            backgroundColor: alpha(green[400], 0.08),
           },
           [`&.${tabClasses.selected}`]: {
             color: green[300],
           },
         }),
-      }),
-    },
-  },
-  MuiStepConnector: {
-    styleOverrides: {
-      line: ({ theme }) => ({
-        borderTop: "1px solid",
-        borderColor: (theme.vars || theme).palette.divider,
-        flex: 1,
-        borderRadius: "99px",
-      }),
-    },
-  },
-  MuiStepIcon: {
-    styleOverrides: {
-      root: ({ theme }) => ({
-        color: "transparent",
-        border: `1px solid ${gray[400]}`,
-        width: 12,
-        height: 12,
-        borderRadius: "50%",
-        "& text": { display: "none" },
-        "&.Mui-active": {
-          border: "none",
-          color: (theme.vars || theme).palette.primary.main,
-        },
-        "&.Mui-completed": {
-          border: "none",
-          color: (theme.vars || theme).palette.success.main,
-        },
-        ...theme.applyStyles("dark", {
-          border: `1px solid ${gray[700]}`,
-          "&.Mui-active": {
-            border: "none",
-            color: (theme.vars || theme).palette.primary.light,
-          },
-          "&.Mui-completed": {
-            border: "none",
-            color: (theme.vars || theme).palette.success.light,
-          },
-        }),
-      }),
-    },
-  },
-  MuiStepLabel: {
-    styleOverrides: {
-      label: ({ theme }) => ({
-        "&.Mui-completed": {
-          opacity: 0.6,
-          ...theme.applyStyles("dark", { opacity: 0.5 }),
-        },
       }),
     },
   },

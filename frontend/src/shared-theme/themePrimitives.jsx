@@ -4,69 +4,77 @@ const defaultTheme = createTheme();
 
 const customShadows = [...defaultTheme.shadows];
 
+export const navy = {
+  950: "#0B1622",
+  900: "#0F2235",
+  800: "#142D45",
+  700: "#1C3D5C",
+  600: "#264F75",
+};
+
 export const brand = {
-  50: "#f0f9ff",
-  100: "#e0f2fe",
-  200: "#bae6fd",
-  300: "#7dd3fc",
-  400: "#38bdf8",
-  500: "#0ea5e9",
-  600: "#0284c7",
-  700: "#0369a1",
-  800: "#075985",
-  900: "#0c4a6e",
+  50: "#EFF6FF",
+  100: "#DBEAFE",
+  200: "#BFDBFE",
+  300: "#93C5FD",
+  400: "#60A5FA",
+  500: "#2675B8",
+  600: "#1D5E96",
+  700: "#164A78",
+  800: "#142D45",
+  900: "#0F2235",
 };
 
 export const gray = {
-  50: "#f8faf9",
-  100: "#f1f5f3",
-  200: "#e2e8e5",
-  300: "#cbd5d0",
-  400: "#94a39c",
-  500: "#64746d",
-  600: "#47554f",
-  700: "#33413b",
-  800: "#18241f",
-  900: "#0d1512",
+  50: "#F8FAFC",
+  100: "#F5F7FA",
+  200: "#E2E8F0",
+  300: "#CBD5E1",
+  400: "#94A3B8",
+  500: "#64748B",
+  600: "#475569",
+  700: "#334155",
+  800: "#1E293B",
+  900: "#0F172A",
 };
 
 export const green = {
-  50: "#ecfdf5",
-  100: "#d1fae5",
-  200: "#a7f3d0",
-  300: "#6ee7b7",
-  400: "#34d399",
-  500: "#10b981",
-  600: "#059669",
-  700: "#047857",
-  800: "#065f46",
-  900: "#064e3b",
+  50: "#E8F7EF",
+  100: "#CCF0DC",
+  200: "#9BE2BE",
+  300: "#5ECF97",
+  400: "#2EC07C",
+  500: "#16A36A",
+  600: "#118B59",
+  700: "#087443",
+  800: "#065A34",
+  900: "#044226",
 };
 
 export const orange = {
-  50: "#fffbeb",
-  100: "#fef3c7",
-  200: "#fde68a",
-  300: "#fcd34d",
-  400: "#f59e0b",
-  500: "#d97706",
-  600: "#b45309",
-  700: "#92400e",
-  800: "#78350f",
-  900: "#451a03",
+  50: "#FFF7ED",
+  100: "#FFEDD5",
+  200: "#FED7AA",
+  300: "#FDBA74",
+  400: "#FB923C",
+  500: "#F97316",
+  600: "#EA580C",
+  700: "#C2410C",
+  800: "#9A3412",
+  900: "#7C2D12",
 };
 
 export const red = {
-  50: "#fff1f2",
-  100: "#ffe4e6",
-  200: "#fecdd3",
-  300: "#fda4af",
-  400: "#fb7185",
-  500: "#e11d48",
-  600: "#be123c",
-  700: "#9f1239",
-  800: "#881337",
-  900: "#4c0519",
+  50: "#FEF2F2",
+  100: "#FEE2E2",
+  200: "#FECACA",
+  300: "#FCA5A5",
+  400: "#F87171",
+  500: "#EF4444",
+  600: "#DC2626",
+  700: "#B91C1C",
+  800: "#991B1B",
+  900: "#7F1D1D",
 };
 
 const FONT_STACK =
@@ -75,19 +83,19 @@ const FONT_STACK =
 export const typography = {
   fontFamily: FONT_STACK,
   h1: {
-    fontSize: defaultTheme.typography.pxToRem(42),
+    fontSize: defaultTheme.typography.pxToRem(40),
     fontWeight: 700,
     lineHeight: 1.15,
     letterSpacing: "-0.025em",
   },
   h2: {
-    fontSize: defaultTheme.typography.pxToRem(34),
+    fontSize: defaultTheme.typography.pxToRem(32),
     fontWeight: 700,
     lineHeight: 1.2,
     letterSpacing: "-0.02em",
   },
   h3: {
-    fontSize: defaultTheme.typography.pxToRem(28),
+    fontSize: defaultTheme.typography.pxToRem(26),
     fontWeight: 700,
     lineHeight: 1.25,
     letterSpacing: "-0.015em",
@@ -105,13 +113,13 @@ export const typography = {
     letterSpacing: "-0.01em",
   },
   h6: {
-    fontSize: defaultTheme.typography.pxToRem(17),
+    fontSize: defaultTheme.typography.pxToRem(16.5),
     fontWeight: 600,
     lineHeight: 1.4,
   },
   subtitle1: {
-    fontSize: defaultTheme.typography.pxToRem(16),
-    fontWeight: 500,
+    fontSize: defaultTheme.typography.pxToRem(15),
+    fontWeight: 600,
   },
   subtitle2: {
     fontSize: defaultTheme.typography.pxToRem(13),
@@ -133,46 +141,59 @@ export const typography = {
 };
 
 export const shape = {
-  borderRadius: 10,
+  borderRadius: 12,
 };
 
 export const getDesignTokens = (mode) => {
   customShadows[1] =
     mode === "dark"
-      ? "rgba(0, 0, 0, 0.45) 0px 4px 20px 0px, rgba(0, 0, 0, 0.35) 0px 1px 3px 0px"
-      : "rgba(6, 78, 59, 0.05) 0px 1px 3px 0px, rgba(6, 78, 59, 0.07) 0px 10px 24px -6px";
+      ? "0 4px 20px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35)"
+      : "0 1px 3px rgba(20, 45, 69, 0.05), 0 10px 26px -8px rgba(20, 45, 69, 0.08)";
 
   return {
     palette: {
       mode,
       primary: {
         light: green[400],
-        main: green[700],
-        dark: green[800],
-        contrastText: "#ffffff",
+        main: green[500],
+        dark: green[700],
+        contrastText: "#FFFFFF",
         ...(mode === "dark" && {
-          contrastText: "#052e16",
+          contrastText: "#052E16",
           light: green[300],
           main: green[400],
           dark: green[600],
         }),
       },
-      info: {
-        light: brand[200],
-        main: brand[600],
-        dark: brand[700],
-        contrastText: "#ffffff",
+      secondary: {
+        light: brand[400],
+        main: brand[500],
+        dark: navy[800],
+        contrastText: "#FFFFFF",
         ...(mode === "dark" && {
-          contrastText: brand[50],
           light: brand[300],
           main: brand[400],
-          dark: brand[700],
+          dark: brand[600],
+          contrastText: "#0B1622",
+        }),
+      },
+      info: {
+        light: brand[200],
+        main: brand[500],
+        dark: brand[700],
+        contrastText: "#FFFFFF",
+        ...(mode === "dark" && {
+          contrastText: "#0B1622",
+          light: brand[200],
+          main: brand[400],
+          dark: brand[600],
         }),
       },
       warning: {
         light: orange[300],
         main: orange[500],
         dark: orange[700],
+        contrastText: "#FFFFFF",
         ...(mode === "dark" && {
           light: orange[300],
           main: orange[400],
@@ -181,8 +202,9 @@ export const getDesignTokens = (mode) => {
       },
       error: {
         light: red[300],
-        main: red[500],
+        main: red[600],
         dark: red[700],
+        contrastText: "#FFFFFF",
         ...(mode === "dark" && {
           light: red[300],
           main: red[400],
@@ -191,41 +213,42 @@ export const getDesignTokens = (mode) => {
       },
       success: {
         light: green[300],
-        main: green[600],
-        dark: green[800],
+        main: green[500],
+        dark: green[700],
+        contrastText: "#FFFFFF",
         ...(mode === "dark" && {
           light: green[300],
           main: green[400],
           dark: green[600],
+          contrastText: "#052E16",
         }),
       },
       grey: {
         ...gray,
       },
-      divider:
-        mode === "dark" ? alpha(gray[600], 0.45) : alpha(gray[300], 0.65),
+      divider: mode === "dark" ? alpha(gray[400], 0.16) : gray[200],
       background: {
-        default: "#f4f7f5",
-        paper: "#ffffff",
+        default: gray[100],
+        paper: "#FFFFFF",
         ...(mode === "dark" && {
-          default: "#0b120f",
-          paper: "#121d18",
+          default: "#0B141E",
+          paper: "#101E2C",
         }),
       },
       text: {
         primary: gray[800],
-        secondary: gray[600],
+        secondary: gray[500],
         warning: orange[600],
         ...(mode === "dark" && {
-          primary: "#f2f7f4",
+          primary: "#F1F5F9",
           secondary: gray[400],
         }),
       },
       action: {
-        hover: alpha(green[700], 0.05),
-        selected: alpha(green[700], 0.1),
+        hover: alpha(navy[800], 0.04),
+        selected: alpha(green[500], 0.1),
         ...(mode === "dark" && {
-          hover: alpha(green[400], 0.08),
+          hover: alpha("#FFFFFF", 0.05),
           selected: alpha(green[400], 0.16),
         }),
       },
@@ -241,66 +264,80 @@ export const colorSchemes = {
     palette: {
       primary: {
         light: green[400],
-        main: green[700],
-        dark: green[800],
-        contrastText: "#ffffff",
+        main: green[500],
+        dark: green[700],
+        contrastText: "#FFFFFF",
+      },
+      secondary: {
+        light: brand[400],
+        main: brand[500],
+        dark: navy[800],
+        contrastText: "#FFFFFF",
       },
       info: {
         light: brand[200],
-        main: brand[600],
+        main: brand[500],
         dark: brand[700],
-        contrastText: "#ffffff",
+        contrastText: "#FFFFFF",
       },
       warning: {
         light: orange[300],
         main: orange[500],
         dark: orange[700],
+        contrastText: "#FFFFFF",
       },
       error: {
         light: red[300],
-        main: red[500],
+        main: red[600],
         dark: red[700],
+        contrastText: "#FFFFFF",
       },
       success: {
         light: green[300],
-        main: green[600],
-        dark: green[800],
-        contrastText: "#ffffff",
+        main: green[500],
+        dark: green[700],
+        contrastText: "#FFFFFF",
       },
       grey: {
         ...gray,
       },
-      divider: alpha(gray[300], 0.65),
+      divider: gray[200],
       background: {
-        default: "#f4f7f5",
-        paper: "#ffffff",
+        default: gray[100],
+        paper: "#FFFFFF",
       },
       text: {
         primary: gray[800],
-        secondary: gray[600],
+        secondary: gray[500],
         warning: orange[600],
       },
       action: {
-        hover: alpha(green[700], 0.05),
-        selected: alpha(green[700], 0.1),
+        hover: alpha(navy[800], 0.04),
+        selected: alpha(green[500], 0.1),
       },
       baseShadow:
-        "rgba(6, 78, 59, 0.05) 0px 1px 3px 0px, rgba(6, 78, 59, 0.07) 0px 10px 24px -6px",
+        "0 1px 3px rgba(20, 45, 69, 0.05), 0 10px 26px -8px rgba(20, 45, 69, 0.08)",
     },
   },
   dark: {
     palette: {
       primary: {
-        contrastText: "#052e16",
+        contrastText: "#052E16",
         light: green[300],
         main: green[400],
         dark: green[600],
       },
-      info: {
-        contrastText: brand[50],
+      secondary: {
         light: brand[300],
         main: brand[400],
-        dark: brand[700],
+        dark: brand[600],
+        contrastText: "#0B1622",
+      },
+      info: {
+        contrastText: "#0B1622",
+        light: brand[200],
+        main: brand[400],
+        dark: brand[600],
       },
       warning: {
         light: orange[300],
@@ -316,26 +353,26 @@ export const colorSchemes = {
         light: green[300],
         main: green[400],
         dark: green[600],
-        contrastText: "#052e16",
+        contrastText: "#052E16",
       },
       grey: {
         ...gray,
       },
-      divider: alpha(gray[600], 0.45),
+      divider: alpha(gray[400], 0.16),
       background: {
-        default: "#0b120f",
-        paper: "#121d18",
+        default: "#0B141E",
+        paper: "#101E2C",
       },
       text: {
-        primary: "#f2f7f4",
+        primary: "#F1F5F9",
         secondary: gray[400],
       },
       action: {
-        hover: alpha(green[400], 0.08),
+        hover: alpha("#FFFFFF", 0.05),
         selected: alpha(green[400], 0.16),
       },
       baseShadow:
-        "rgba(0, 0, 0, 0.45) 0px 4px 20px 0px, rgba(0, 0, 0, 0.35) 0px 1px 3px 0px",
+        "0 4px 20px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35)",
     },
   },
 };
