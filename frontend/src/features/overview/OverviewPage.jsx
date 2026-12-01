@@ -112,8 +112,8 @@ export default function OverviewPage({ onNavigate }) {
             Dashboard operativo
           </Typography>
           <Typography color="text.secondary">
-            Resumen de los últimos 7 días y totales actuales (datos en caché 60
-            s).
+            {session.user.name}, este es el resumen de los últimos 7 días y los
+            totales actuales.
           </Typography>
         </Box>
 
@@ -195,7 +195,12 @@ export default function OverviewPage({ onNavigate }) {
             ) : null}
 
             {canSeeOps ? (
-              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: "wrap" }}
+              >
                 <Button
                   variant="outlined"
                   onClick={() => onNavigate?.("orders")}

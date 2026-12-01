@@ -79,15 +79,15 @@ export const getDesignTokens = (mode) => {
     palette: {
       mode,
       primary: {
-        light: brand[200],
-        main: brand[400],
-        dark: brand[700],
-        contrastText: brand[50],
+        light: green[300],
+        main: green[600],
+        dark: green[800],
+        contrastText: "#fff",
         ...(mode === "dark" && {
-          contrastText: brand[50],
-          light: brand[300],
-          main: brand[400],
-          dark: brand[700],
+          contrastText: green[50],
+          light: green[300],
+          main: green[400],
+          dark: green[700],
         }),
       },
       info: {
@@ -137,11 +137,11 @@ export const getDesignTokens = (mode) => {
       },
       divider: mode === "dark" ? alpha(gray[700], 0.6) : alpha(gray[300], 0.4),
       background: {
-        default: "hsl(0, 0%, 99%)",
-        paper: "hsl(220, 35%, 97%)",
+        default: "hsl(140, 28%, 97%)",
+        paper: "hsl(140, 30%, 99%)",
         ...(mode === "dark" && {
           default: gray[900],
-          paper: "hsl(220, 30%, 7%)",
+          paper: "hsl(150, 18%, 8%)",
         }),
       },
       text: {
@@ -222,10 +222,10 @@ export const colorSchemes = {
   light: {
     palette: {
       primary: {
-        light: brand[200],
-        main: brand[400],
-        dark: brand[700],
-        contrastText: brand[50],
+        light: green[300],
+        main: green[600],
+        dark: green[800],
+        contrastText: "#fff",
       },
       info: {
         light: brand[100],
@@ -253,8 +253,8 @@ export const colorSchemes = {
       },
       divider: alpha(gray[300], 0.4),
       background: {
-        default: "hsl(0, 0%, 99%)",
-        paper: "hsl(220, 35%, 97%)",
+        default: "hsl(140, 28%, 97%)",
+        paper: "hsl(140, 30%, 99%)",
       },
       text: {
         primary: gray[800],
@@ -272,10 +272,10 @@ export const colorSchemes = {
   dark: {
     palette: {
       primary: {
-        contrastText: brand[50],
-        light: brand[300],
-        main: brand[400],
-        dark: brand[700],
+        contrastText: green[50],
+        light: green[300],
+        main: green[400],
+        dark: green[700],
       },
       info: {
         contrastText: brand[300],
@@ -304,7 +304,7 @@ export const colorSchemes = {
       divider: alpha(gray[700], 0.6),
       background: {
         default: gray[900],
-        paper: "hsl(220, 30%, 7%)",
+        paper: "hsl(150, 18%, 8%)",
       },
       text: {
         primary: "hsl(0, 0%, 100%)",

@@ -7,7 +7,7 @@ import { menuItemClasses } from "@mui/material/MenuItem";
 import { selectClasses } from "@mui/material/Select";
 import { tabClasses } from "@mui/material/Tab";
 import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
-import { gray, brand } from "../themePrimitives";
+import { gray, brand, green } from "../themePrimitives";
 
 export const navigationCustomizations = {
   MuiMenuItem: {
@@ -157,7 +157,7 @@ export const navigationCustomizations = {
       root: ({ theme }) => ({
         "&.Mui-selected": {
           color: "white",
-          backgroundColor: (theme.vars || theme).palette.grey[900],
+          backgroundColor: green[700],
         },
         ...theme.applyStyles("dark", {
           "&.Mui-selected": {

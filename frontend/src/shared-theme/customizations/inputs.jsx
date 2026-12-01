@@ -6,7 +6,7 @@ import { toggleButtonClasses } from "@mui/material/ToggleButton";
 import CheckBoxOutlineBlankRoundedIcon from "@mui/icons-material/CheckBoxOutlineBlankRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
-import { gray, brand } from "../themePrimitives";
+import { gray, brand, green } from "../themePrimitives";
 
 export const inputsCustomizations = {
   MuiButtonBase: {
@@ -56,17 +56,17 @@ export const inputsCustomizations = {
             },
             style: {
               color: "white",
-              backgroundColor: gray[900],
-              backgroundImage: `linear-gradient(to bottom, ${gray[700]}, ${gray[800]})`,
-              boxShadow: `inset 0 1px 0 ${gray[600]}, inset 0 -1px 0 1px hsl(220, 0%, 0%)`,
-              border: `1px solid ${gray[700]}`,
+              backgroundColor: green[700],
+              backgroundImage: `linear-gradient(to bottom, ${green[600]}, ${green[700]})`,
+              boxShadow: "none",
+              border: `1px solid ${green[800]}`,
               "&:hover": {
                 backgroundImage: "none",
-                backgroundColor: gray[700],
+                backgroundColor: green[800],
                 boxShadow: "none",
               },
               "&:active": {
-                backgroundColor: gray[800],
+                backgroundColor: green[900],
               },
               "&.Mui-disabled": {
                 color: gray[800],
@@ -77,18 +77,18 @@ export const inputsCustomizations = {
                 opacity: 1,
               },
               ...theme.applyStyles("dark", {
-                color: "black",
-                backgroundColor: gray[50],
-                backgroundImage: `linear-gradient(to bottom, ${gray[100]}, ${gray[50]})`,
-                boxShadow: "inset 0 -1px 0  hsl(220, 30%, 80%)",
-                border: `1px solid ${gray[50]}`,
+                color: "white",
+                backgroundColor: green[600],
+                backgroundImage: `linear-gradient(to bottom, ${green[500]}, ${green[700]})`,
+                boxShadow: "none",
+                border: `1px solid ${green[400]}`,
                 "&:hover": {
                   backgroundImage: "none",
-                  backgroundColor: gray[300],
+                  backgroundColor: green[500],
                   boxShadow: "none",
                 },
                 "&:active": {
-                  backgroundColor: gray[400],
+                  backgroundColor: green[700],
                 },
               }),
             },

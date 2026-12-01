@@ -13,6 +13,16 @@ import PropTypes from "prop-types";
 
 const drawerWidth = 240;
 
+function initials(name) {
+  return String(name || "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
 const Drawer = styled(MuiDrawer)({
   width: drawerWidth,
   flexShrink: 0,
@@ -65,7 +75,19 @@ export default function SideMenu({ selected, onSelect, user, onLogout }) {
           borderColor: "divider",
         }}
       >
-        <Avatar sizes="small" alt={user.name} sx={{ width: 36, height: 36 }} />
+        <Avatar
+          alt={user.name}
+          sx={{
+            width: 36,
+            height: 36,
+            bgcolor: "primary.main",
+            color: "primary.contrastText",
+            fontSize: 13,
+            fontWeight: 700,
+          }}
+        >
+          {initials(user.name)}
+        </Avatar>
         <Box sx={{ minWidth: 0, mr: "auto" }}>
           <Typography
             variant="body2"

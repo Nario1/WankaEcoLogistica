@@ -6,9 +6,15 @@ import PropTypes from "prop-types";
 
 export default function MetricCard({ icon, title, value, detail }) {
   return (
-    <Card sx={{ height: "100%" }}>
+    <Card
+      sx={{
+        height: "100%",
+        borderTop: "3px solid",
+        borderColor: "primary.main",
+      }}
+    >
       <CardContent>
-        <Stack direction="row" spacing={1.5} alignItems="center" mb={1}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1 }}>
           {icon}
           <Typography variant="subtitle2" color="text.secondary">
             {title}

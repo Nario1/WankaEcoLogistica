@@ -112,17 +112,16 @@ export function CustomIcon() {
       sx={{
         width: "1.5rem",
         height: "1.5rem",
-        bgcolor: "black",
         borderRadius: "999px",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         alignSelf: "center",
         backgroundImage:
-          "linear-gradient(135deg, hsl(210, 98%, 60%) 0%, hsl(210, 100%, 35%) 100%)",
-        color: "hsla(210, 100%, 95%, 0.9)",
+          "linear-gradient(135deg, hsl(140, 45%, 42%) 0%, hsl(152, 70%, 22%) 100%)",
+        color: "hsl(140, 40%, 96%)",
         border: "1px solid",
-        borderColor: "hsl(210, 100%, 55%)",
+        borderColor: "hsl(152, 55%, 28%)",
         boxShadow: "inset 0 2px 5px rgba(255, 255, 255, 0.3)",
       }}
     >

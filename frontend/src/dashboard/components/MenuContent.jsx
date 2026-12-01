@@ -70,6 +70,18 @@ export default function MenuContent({ selected, onSelect, role }) {
                 selected={selected === item.id}
                 aria-current={selected === item.id ? "page" : undefined}
                 onClick={() => onSelect(item.id)}
+                sx={{
+                  borderRadius: 1.5,
+                  mb: 0.5,
+                  "&&.Mui-selected": {
+                    bgcolor: "primary.main",
+                    color: "primary.contrastText",
+                    "&:hover": { bgcolor: "primary.dark" },
+                  },
+                  "&&.Mui-selected .MuiListItemIcon-root": {
+                    color: "inherit",
+                  },
+                }}
               >
                 <ListItemIcon>{item.icon}</ListItemIcon>
                 <ListItemText primary={item.text} />
