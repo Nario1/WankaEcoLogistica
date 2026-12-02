@@ -18,7 +18,7 @@ Fecha de corte documental: **02/12/2026**. Artefactos en [`docs/04 Cierre/`](<do
 6. [06 Reporte Final del Proyecto](<docs/04 Cierre/06 Reporte Final del Proyecto V_1_0_0.md>)
 7. [07 Lecciones Aprendidas](<docs/04 Cierre/07 Reporte Final de Lecciones Aprendidas V_1_0_0.md>)
 
-**Pendiente:** video MP4 (~5 min) en [`docs/05 Video proyecto/`](<docs/05 Video proyecto/README.md>).
+**Evidencia Audiovisual (Video MP4):** [Ver video del proyecto en Google Drive](https://drive.google.com/file/d/1_zzJjO65quKSpNOhc--hVlQM4s9S68eW/view?usp=sharing) — Producción de video en formato `.mp4` (~5 minutos: ~1 minuto de Elevator Pitch y ~4 minutos de demostración técnica funcional). Ficha y guion en [`docs/05 Video proyecto/`](<docs/05 Video proyecto/README.md>).
 
 ## Estado de CI/CD (Inspección 5)
 
@@ -104,7 +104,7 @@ WankaEcoLogistica/
 │   │   ├── Sprint 04/            # Inspección 5: revisión, retrospectiva, Playwright, SUS
 │   │   └── reduccion del impacto ambiental/  # Inspección 04 Green IT (informes)
 │   ├── 04 Cierre/               # Evaluación final: estado, EVM, radiadores, lecciones
-│   └── 05 Video proyecto/       # MP4 de cierre (pendiente)
+│   └── 05 Video proyecto/       # Evidencia audiovisual (enlace MP4 y guion)
 ├── evidencias/                  # Lighthouse/SWDM, cobertura, Sonar y capturas
 ├── .github/workflows/           # ci.yml, tests.yml, deploy-production.yml
 ├── backend/
@@ -135,7 +135,7 @@ WankaEcoLogistica/
 | `docs/02 Planificación/` | Organiza backlog, riesgos, presupuesto y sprints. |
 | `docs/03 Implementación/Sprint N/` | Conserva la evidencia documental de cada sprint. |
 | `docs/04 Cierre/` | Reportes de cierre, EVM, tableros y lecciones aprendidas. |
-| `docs/05 Video proyecto/` | Video elevator pitch + demo (~5 min). |
+| `docs/05 Video proyecto/` | Evidencia audiovisual: video MP4 (~5 min: ~1 min Elevator Pitch + ~4 min demo técnica) y guion. |
 | `backend/src/modules/` | Implementa casos de uso y endpoints por dominio. |
 | `backend/src/infrastructure/` | Conecta servicios con PostgreSQL, OSRM y TomTom. |
 | `backend/test/` | Verifica reglas, permisos, rendimiento e integraciones. |

@@ -31,7 +31,7 @@ WankaEcoLogística Huancayo es una aplicación web PERN (PostgreSQL/PostGIS, Exp
 | Sprint 3 — Campo / PWA | Adaptativo | 03/11/2026 | 03/11/2026 | Cumple |
 | Sprint 4 — Sostenibilidad | Adaptativo | 17/11/2026 | 17/11/2026 | Cumple |
 | Cierre documental + EVM | Predictivo | 02/12/2026 | 02/12/2026 | Cumple (`docs/04 Cierre`) |
-| Video MP4 (5 min) | Predictivo | 02/12/2026 | Pendiente | Ámbar — no bloquea demo en vivo |
+| Video MP4 (5 min) | Predictivo | 02/12/2026 | 01/12/2026 | Cumple — enlace MP4 publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>) |
 
 ### 2.4 Costo
 
@@ -46,7 +46,7 @@ WankaEcoLogística Huancayo es una aplicación web PERN (PostgreSQL/PostGIS, Exp
 | Inestabilidad CI/E2E (Node/engines, proxy `/api`, strict mode) | Incidente | Retrasos de confianza en Actions | Fixes en workflows + Vite preview + selectores nav |
 | Dependencia de capas free (Vercel/Neon/Actions) | Riesgo | Bajo en MVP académico | Monitoreo de cuotas; documentado en look-ahead |
 | Acta stakeholders externos no firmada | Impedimento administrativo | Evidencia formal incompleta | Programar firma; no bloquea DoD técnico |
-| Video de cierre pendiente | Impedimento de rúbrica | Criterio audiovisual en ámbar | Guion + carpeta `docs/05` lista |
+| Tamaño del video MP4 (>100 MB límite GitHub) | Riesgo de publicación | No permite push directo del binario MP4 | Mitigado: video publicado en Google Drive y enlazado en `docs/05 Video proyecto/` |
 
 ## 4. Evaluación del Éxito y Cierre
 

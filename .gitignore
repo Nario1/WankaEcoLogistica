@@ -27,3 +27,4 @@ backend/backups/reports/*.json
 .neon
 
 .neon-database-url.tmp
+docs/05 Video proyecto/*.mp4

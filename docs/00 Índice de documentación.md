@@ -106,7 +106,8 @@ Carpeta consignada por el docente, al mismo nivel que Sprint 01–04:
 
 ## 05 Video proyecto
 
-- [Instrucciones y estado (pendiente MP4)](<05 Video proyecto/README.md>)
+- [Evidencia audiovisual (Video MP4) y guion](<05 Video proyecto/README.md>)
+- [Ver video del proyecto en Google Drive (MP4)](https://drive.google.com/file/d/1_zzJjO65quKSpNOhc--hVlQM4s9S68eW/view?usp=sharing)
 
 ## Referencias técnicas
 

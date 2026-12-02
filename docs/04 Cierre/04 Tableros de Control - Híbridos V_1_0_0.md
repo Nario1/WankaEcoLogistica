@@ -18,7 +18,7 @@
 | Calidad (CI + Tests + E2E) | Adaptativo | Verde | Workflows verdes en `main` (p. ej. `46a0ee9`) |
 | Green IT / Lighthouse | Predictivo (RNF sostenibilidad) | Verde | Workflow `green-audit.yml` exitoso |
 | Documentación de cierre (`docs/04`) | Predictivo | Verde | Siete reportes publicados en la ruta consignada |
-| Video de proyecto (`docs/05`) | Predictivo | Ámbar | Pendiente explícito; no bloquea demo técnica en vivo |
+| Video de proyecto (`docs/05`) | Predictivo | Verde | Entregado vía enlace Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>) |
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
