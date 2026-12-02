@@ -9,7 +9,7 @@
 | Métrica / Aspecto | Detalle |
 |---|---|
 | **Resultados Planificados** | Cerrar Sprint 4 (US-006, US-008, EN-003) al 17/11/2026; dejar CI/CD y E2E verdes; iniciar paquete de cierre documental hacia el 02/12/2026. |
-| **Resultados Reales** | Sprint 4 **closed** en Jira (EC Sprint 4); CI/Tests/Playwright verdes en `main` (p. ej. `46a0ee9`); carpeta `docs/04 Cierre` entregada en la fecha de corte; video MP4 publicado vía Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>). |
+| **Resultados Reales** | Sprint 4 **closed** en Jira (EC Sprint 4); CI/Tests/Playwright verdes en `main` (p. ej. `46a0ee9`); carpeta `docs/04 Cierre` entregada en la fecha de corte; video MP4 publicado vía Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>). |
 | **Variación Obtenida** | Alcance técnico y evidencia audiovisual entregados al corte; residual administrativo menor solo en firma formal del acta externa. SV acumulado = S/ -373.00 (SPI 0.980) por ese cierre administrativo. |
 | **Causa Raíz** | Se priorizó corregir fallos de Actions/E2E, desplegar en producción y publicar el video antes de gestionar firmas presenciales externas. |
 | **Respuesta Planificada** | Congelar alcance; gestionar firma breve del acta de aceptación externa; no reabrir épicas en **Listo**. |

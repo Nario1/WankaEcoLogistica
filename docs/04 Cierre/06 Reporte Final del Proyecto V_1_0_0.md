@@ -31,7 +31,7 @@ WankaEcoLogística Huancayo es una aplicación web PERN (PostgreSQL/PostGIS, Exp
 | Sprint 3 — Campo / PWA | Adaptativo | 03/11/2026 | 03/11/2026 | Cumple |
 | Sprint 4 — Sostenibilidad | Adaptativo | 17/11/2026 | 17/11/2026 | Cumple |
 | Cierre documental + EVM | Predictivo | 02/12/2026 | 02/12/2026 | Cumple (`docs/04 Cierre`) |
-| Video MP4 (5 min) | Predictivo | 02/12/2026 | 01/12/2026 | Cumple — enlace MP4 publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>) |
+| Video MP4 (5 min) | Predictivo | 02/12/2026 | 01/12/2026 | Cumple — enlace MP4 publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>) |
 
 ### 2.4 Costo
 
@@ -50,7 +50,7 @@ WankaEcoLogística Huancayo es una aplicación web PERN (PostgreSQL/PostGIS, Exp
 
 ## 4. Evaluación del Éxito y Cierre
 
-- **Satisfacción de los interesados (Stakeholders):** alta en demostrabilidad técnica y evidencia audiovisual (producto desplegado, trazabilidad del repo y video publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>)); pendiente formalizar con el acta firmada.
+- **Satisfacción de los interesados (Stakeholders):** alta en demostrabilidad técnica y evidencia audiovisual (producto desplegado, trazabilidad del repo y video publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>)); pendiente formalizar con el acta firmada.
 - **Satisfacción y reconocimiento del equipo:** alta al estabilizar E2E/CI y cerrar épicas; reconocimiento vía commits Conventional Commits y sprints closed en Jira.
 - **Transición operativa y cierre administrativo:** transición a operación académica vía Vercel + Neon; cierre administrativo documental en `docs/04 Cierre` y evidencia audiovisual en `docs/05 Video proyecto`; único pendiente formal: firma externa del acta.
 

@@ -87,6 +87,6 @@ Síntesis:
 
 - **Lo que funcionó bien:** DoD con evidencia en repo; Conventional Commits; Jira EC como fuente de verdad; corrección rápida de E2E.
 - **Oportunidades de mejora:** capturar radiadores en el sprint review; no dejar el video al final; alinear Node engines antes de subir Vitest.
-- **Acciones implementadas:** workflows Node 24; proxy preview; checklist de cierre completado; evidencia audiovisual MP4 publicada en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>).
+- **Acciones implementadas:** workflows Node 24; proxy preview; checklist de cierre completado; evidencia audiovisual MP4 publicada en [`docs/05 Video proyecto/`](<../05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>).
 
 **Fin del documento**

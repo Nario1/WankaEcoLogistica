@@ -1,6 +1,6 @@
 # Guion estructurado del video (5 minutos)
 
-[← Volver al README de video](README.md) · [README principal](../../README.md)
+[← Volver a la ficha del video](<01 Enlace y Ficha del Video V_1_0_0.md>) · [README principal](../../README.md)
 
 Graba en https://wanka-ecologistica.vercel.app. Lee el texto de cada bloque a ritmo de conversación. Si se te acaba antes del minuto marcado, vas muy rápido.
 

@@ -18,7 +18,7 @@ Fecha de corte documental: **02/12/2026**. Artefactos en [`docs/04 Cierre/`](<do
 6. [06 Reporte Final del Proyecto](<docs/04 Cierre/06 Reporte Final del Proyecto V_1_0_0.md>)
 7. [07 Lecciones Aprendidas](<docs/04 Cierre/07 Reporte Final de Lecciones Aprendidas V_1_0_0.md>)
 
-**Evidencia Audiovisual (Video MP4):** [Ver video del proyecto en Google Drive](https://drive.google.com/file/d/1_zzJjO65quKSpNOhc--hVlQM4s9S68eW/view?usp=sharing) — Producción de video en formato `.mp4` (~5 minutos: ~1 minuto de Elevator Pitch y ~4 minutos de demostración técnica funcional). Ficha y guion en [`docs/05 Video proyecto/`](<docs/05 Video proyecto/README.md>).
+**Evidencia Audiovisual (Video MP4):** [Ver video del proyecto en Google Drive](https://drive.google.com/file/d/1_zzJjO65quKSpNOhc--hVlQM4s9S68eW/view?usp=sharing) — Producción de video en formato `.mp4` (~5 minutos: ~1 minuto de Elevator Pitch y ~4 minutos de demostración técnica funcional). Ficha y guion en [`docs/05 Video proyecto/`](<docs/05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>).
 
 ## Estado de CI/CD (Inspección 5)
 
