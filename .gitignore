@@ -27,4 +27,6 @@ backend/backups/reports/*.json
 .neon
 
 .neon-database-url.tmp
+.DS_Store
+.vercel/
 docs/05 Video proyecto/*.mp4

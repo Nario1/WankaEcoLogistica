@@ -13,12 +13,12 @@
 
 | Componente / Entregable | Enfoque | Estado | Observación / Umbral |
 |---|---|---|---|
-| Backlog EC (épicas/historias) | Adaptativo | Verde | Jira proyecto EC en **Listo** / closed |
-| Producto PERN desplegado | Predictivo + adaptativo | Verde | Vercel + Neon/PostGIS operativos |
-| Calidad (CI + Tests + E2E) | Adaptativo | Verde | Workflows verdes en `main` (p. ej. `46a0ee9`) |
-| Green IT / Lighthouse | Predictivo (RNF sostenibilidad) | Verde | Workflow `green-audit.yml` exitoso |
-| Documentación de cierre (`docs/04`) | Predictivo | Verde | Siete reportes publicados en la ruta consignada |
-| Video de proyecto (`docs/05`) | Predictivo | Verde | Entregado vía enlace Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>) |
+| Backlog EC (épicas/historias) | Adaptativo | 🟢 Verde | Jira proyecto EC en **Listo** / closed |
+| Producto PERN desplegado | Predictivo + adaptativo | 🟢 Verde | Vercel + Neon/PostGIS operativos |
+| Calidad (CI + Tests + E2E) | Adaptativo | 🟢 Verde | Workflows verdes en `main` (p. ej. `46a0ee9`) |
+| Green IT / Lighthouse | Predictivo (RNF sostenibilidad) | 🟢 Verde | Workflow `green-audit.yml` exitoso |
+| Documentación de cierre (`docs/04`) | Predictivo | 🟢 Verde | Siete reportes publicados en la ruta consignada |
+| Video de proyecto (`docs/05`) | Predictivo | 🟢 Verde | Entregado vía enlace Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>) |
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
@@ -67,14 +67,22 @@ quadrantChart
 
 ### 3.4 Medidores de Estado (Gauges) / Barras
 
+```mermaid
+xychart-beta
+  title "Indicadores de avance y eficiencia al cierre (%)"
+  x-axis ["PV/BAC", "EV/BAC", "AC/BAC", "SPI x100", "CPI x100"]
+  y-axis "Porcentaje (%)" 0 --> 120
+  bar [100.0, 98.0, 92.2, 98.0, 106.3]
+```
+
 | Indicador | Valor | Umbral | Lectura |
 |---|---:|---|---|
-| % Ganado (EV/BAC) | 98.0 % | ≥ 95 % al cierre | Verde |
-| % Gastado (AC/BAC) | 92.2 % | ≤ 100 % | Verde |
-| SPI | 0.980 | ≥ 0.95 | Ámbar leve |
-| CPI | 1.063 | ≥ 1.00 | Verde |
-| Actions Tests | OK | Verde obligatorio | Verde |
+| % Ganado (EV/BAC) | 98.0 % | ≥ 95 % al cierre | 🟢 Verde |
+| % Gastado (AC/BAC) | 92.2 % | ≤ 100 % | 🟢 Verde |
+| SPI | 0.980 | ≥ 0.95 | 🟡 Ámbar leve |
+| CPI | 1.063 | ≥ 1.00 | 🟢 Verde |
+| Actions Tests | OK | Verde obligatorio | 🟢 Verde |
 
-**Interpretación:** el tablero prioriza señales accionables; el único ámbar relevante es el residual de multimedia/acta.
+**Interpretación:** el tablero prioriza señales accionables; todos los entregables técnicos y audiovisuales se encuentran en verde, y el único ámbar leve en SPI responde al acta administrativa externa pendiente.
 
 **Fin del documento**

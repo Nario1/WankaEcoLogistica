@@ -12,16 +12,16 @@
 
 ## 1. Información de Alcance
 
-- **Logros completados:** cierre técnico del MVP (épicas EC Listo): pedidos, flota, conductores, optimización de rutas, PWA/Mi ruta, indicadores CO₂, reportes CSV/PDF y recuperación de servicio; despliegue en Vercel (`https://wanka-ecologistica.vercel.app`); pipelines CI, Tests (unitarios + Playwright E2E Chromium/Firefox/WebKit) y Green IT en verde sobre `main`; paquete documental Sprint 04 e Inspección 5.
-- **Cambios al alcance (adiciones, eliminaciones o modificaciones):** se incorporó dashboard operativo con caché API (60 s), iconos PWA PNG y proxy `/api` en `vite preview` para E2E; no se eliminaron historias del backlog EC; el video de cierre (elevator pitch + demo) permanece pendiente administrativo.
+- **Logros completados:** cierre técnico del MVP (épicas EC Listo): pedidos, flota, conductores, optimización de rutas, PWA/Mi ruta, indicadores CO₂, reportes CSV/PDF y recuperación de servicio; despliegue en Vercel (`https://wanka-ecologistica.vercel.app`); pipelines CI, Tests (unitarios + Playwright E2E Chromium/Firefox/WebKit) y Green IT en verde sobre `main`; paquete documental Sprint 04 e Inspección 5; evidencia audiovisual MP4 publicada mediante enlace en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>).
+- **Cambios al alcance (adiciones, eliminaciones o modificaciones):** se incorporó dashboard operativo con caché API (60 s), iconos PWA PNG y proxy `/api` en `vite preview` para E2E; no se eliminaron historias del backlog EC; la evidencia audiovisual (elevator pitch + demo) fue entregada mediante enlace en Google Drive debido al límite de 100 MB de GitHub.
 - **Información de calidad (defectos o incidentes detectados):** fallos transitorios en GitHub Actions (Node 20 incompatible con Vitest 5; login E2E sin proxy `/api`; strict mode por botones duplicados Pedidos/Rutas) corregidos en commits `355be45`, `6508d7f` y `46a0ee9`; cobertura backend ≥ 80 % y suite E2E estable tras el fix.
 
 ## 2. Información de Cronograma
 
-- **Actividades/Hitos planificados pero no completados:** acta firmada de stakeholders externos; video MP4 de ~5 min en `docs/05 Video proyecto`; secret opcional `DEPLOY_HOOK_URL` para hook adicional (el despliegue Vercel ya opera por integración Git).
-- **Causa raíz de las desviaciones:** prioridad al DoD técnico (código, pruebas y Actions) sobre cierres administrativos; grabación audiovisual pospuesta explícitamente al cierre formal.
-- **Impacto en próximos hitos o en la ruta crítica:** no bloquea la sustentación técnica del producto; sí condiciona el criterio rúbrica de evidencia audiovisual hasta que se archive el MP4.
-- **Acciones correctivas o preventivas planificadas:** checklist de cierre (video + capturas Jira de radiadores) antes del 02/12/2026; guion de demo ya alineado a flujos E2E; no abrir nuevos ítems de alcance hasta archivar pendientes.
+- **Actividades/Hitos planificados pero no completados:** acta firmada de stakeholders externos y secret opcional `DEPLOY_HOOK_URL` para hook adicional (el despliegue Vercel ya opera por integración Git; el video MP4 de ~5 min ya fue entregado en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>)).
+- **Causa raíz de las desviaciones:** prioridad al DoD técnico (código, pruebas y Actions) y al cierre audiovisual sobre la formalización presencial de firmas externas.
+- **Impacto en próximos hitos o en la ruta crítica:** no bloquea la sustentación técnica ni la evaluación audiovisual; el único pendiente residual es administrativo (firma externa).
+- **Acciones correctivas o preventivas planificadas:** checklist de cierre completado (reportes `01`–`07`, capturas Jira de radiadores y video MP4 enlazado) antes del 02/12/2026; no abrir nuevos ítems de alcance antes de la sustentación.
 
 ## 3. Información de Costos
 
@@ -34,13 +34,13 @@ Valores referenciales según [Presupuesto del proyecto](<../02 Planificación/04
 
 ## 4. Proyección (Look Ahead)
 
-- **Logros/Entregables planificados para el próximo periodo:** publicar video en `docs/05 Video proyecto`; completar capturas de radiadores Jira en `docs/04 Cierre/evidencias/`; acta breve de aceptación con stakeholders; sustentación oral (20 min).
-- **Costos planificados para el próximo periodo:** S/ 350.00 referenciales (edición de video, reunión de cierre y ajustes documentales menores); sin nuevas contrataciones.
+- **Logros/Entregables planificados para el próximo periodo:** acta breve de aceptación firmada con stakeholders externos y sustentación oral final (20 min: 10 min gestión/cierre + 10 min demo técnica).
+- **Costos planificados para el próximo periodo:** S/ 350.00 referenciales (reunión de cierre, sustentación y ajustes documentales menores); sin nuevas contrataciones.
 
 ## 5. Riesgos, Incidentes y Comentarios
 
-- **Nuevos riesgos identificados:** dependencia de cuotas free (Vercel/Neon/Actions) ante tráfico académico pico; tamaño del MP4 en Git (mitigar con LFS o enlace + archivo local en la carpeta consignada).
+- **Nuevos riesgos identificados:** dependencia de cuotas free (Vercel/Neon/Actions) ante tráfico académico pico; mantenimiento de permisos públicos de lectura en el enlace de Google Drive del video MP4 (~241 MB, por encima del límite de 100 MB de GitHub).
 - **Nuevos incidentes (Issues) surgidos:** inestabilidad puntual de Tests E2E (resuelta); warnings de `POSTGRES_HOST_AUTH_METHOD=trust` solo en contenedor CI (aceptable para laboratorio).
-- **Comentarios relevantes:** el producto está operable y trazable en `main`; el cierre documental de gestión (esta carpeta) y el video son los únicos gaps explícitos frente a la rúbrica de evaluación final.
+- **Comentarios relevantes:** el producto está operable y trazable en `main`, el paquete documental de cierre (`docs/04 Cierre/`) está completo y la evidencia audiovisual ya está publicada en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>).
 
 **Fin del documento**

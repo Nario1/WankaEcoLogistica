@@ -18,6 +18,12 @@ Implementación del Sprint 01
 Implementación del Sprint 02
        ↓
 Implementación del Sprint 03
+       ↓
+Implementación del Sprint 04 y Green IT
+       ↓
+04 Cierre del proyecto (Evaluación final)
+       ↓
+05 Video proyecto (Evidencia audiovisual)
 ```
 
 ## 01 Inicio

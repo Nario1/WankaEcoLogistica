@@ -9,10 +9,10 @@
 | Métrica / Aspecto | Detalle |
 |---|---|
 | **Resultados Planificados** | Cerrar Sprint 4 (US-006, US-008, EN-003) al 17/11/2026; dejar CI/CD y E2E verdes; iniciar paquete de cierre documental hacia el 02/12/2026. |
-| **Resultados Reales** | Sprint 4 **closed** en Jira (EC Sprint 4); CI/Tests/Playwright verdes en `main` (p. ej. `46a0ee9`); carpeta `docs/04 Cierre` entregada en la fecha de corte; video MP4 aún pendiente. |
-| **Variación Obtenida** | Alcance técnico a tiempo / ligeramente adelantado en estabilización post-sprint; desviación administrativa de ~2 semanas solo en multimedia (video). SV acumulado ≈ S/ -373 (SPI 0.98) por ese residual. |
-| **Causa Raíz** | Se priorizó corregir fallos de Actions/E2E y dejar evidencia reproducible antes de grabar el elevator pitch. |
-| **Respuesta Planificada** | Congelar alcance; ejecutar checklist de video + capturas Jira; no reabrir épicas Listo. |
+| **Resultados Reales** | Sprint 4 **closed** en Jira (EC Sprint 4); CI/Tests/Playwright verdes en `main` (p. ej. `46a0ee9`); carpeta `docs/04 Cierre` entregada en la fecha de corte; video MP4 publicado vía Google Drive en [`docs/05 Video proyecto/`](<../05 Video proyecto/README.md>). |
+| **Variación Obtenida** | Alcance técnico y evidencia audiovisual entregados al corte; residual administrativo menor solo en firma formal del acta externa. SV acumulado = S/ -373.00 (SPI 0.980) por ese cierre administrativo. |
+| **Causa Raíz** | Se priorizó corregir fallos de Actions/E2E, desplegar en producción y publicar el video antes de gestionar firmas presenciales externas. |
+| **Respuesta Planificada** | Congelar alcance; gestionar firma breve del acta de aceptación externa; no reabrir épicas en **Listo**. |
 
 ## 2. Variación de Costo
 
