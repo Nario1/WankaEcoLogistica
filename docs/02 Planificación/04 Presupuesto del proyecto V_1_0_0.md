@@ -1,6 +1,6 @@
 # Presupuesto del proyecto
 
-[← Anterior: Riesgos](<03 Registro de riesgos V_1_0_0.md>) · [README principal](../../README.md) · [Implementación Sprint 01 →](<../03 Implementación/Sprint 01/01 Informe de estado del proyecto V_1_0_0.md>)
+[← Anterior: Riesgos](<03 Registro de riesgos V_1_1_0.md>) · [README principal](../../README.md) · [Implementación Sprint 01 →](<../03 Implementación/Sprint 01/01 Informe de estado del proyecto V_1_0_0.md>)
 
 | Campo | Información |
 |---|---|

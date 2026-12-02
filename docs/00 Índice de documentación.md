@@ -50,7 +50,7 @@ Documentos que convierten los requisitos en backlog, sprints, riesgos, Jira y pr
 
 1. [Transformación a ágil](<02 Planificación/01 Transformando a ágil V_1_0_0.md>)
 2. [Artefactos Jira](<02 Planificación/02 Artefactos Jira V_1_0_0.md>)
-3. [Registro de riesgos](<02 Planificación/03 Registro de riesgos V_1_0_0.md>)
+3. [Registro de riesgos](<02 Planificación/03 Registro de riesgos V_1_1_0.md>)
 4. [Presupuesto](<02 Planificación/04 Presupuesto del proyecto V_1_0_0.md>)
 
 ## 03 Implementación

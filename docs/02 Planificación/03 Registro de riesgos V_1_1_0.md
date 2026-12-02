@@ -5,9 +5,9 @@
 | Campo | Información |
 |---|---|
 | Proyecto | WankaEcoLogística Huancayo |
-| Versión | V_1_0_1 |
+| Versión | V_1_1_0 |
 | Fecha de creación | 11/09/2026 |
-| Última actualización | 30/10/2026 |
+| Última actualización | 02/12/2026 |
 
 ## 1. Método cuantitativo
 
@@ -73,5 +73,6 @@ Los riesgos altos se revisan semanalmente durante el Sprint Planning y la retros
 
 | Versión | Fecha | Cambio | Responsable |
 |---|---|---|---|
+| V_1_1_0 | 02/12/2026 | Actualización de cierre del proyecto: trazabilidad al paquete de cierre (`docs/04 Cierre`), seguimiento de cuotas free en Vercel/Neon/Actions y alineación del nombre de archivo a la versión vigente. | Equipo del proyecto |
 | V_1_0_1 | 30/10/2026 | Se explican los umbrales y la razón del puntaje y nivel para cada riesgo activo. | Equipo del proyecto |
 | V_1_0_0 | 11/09/2026 | Creación del registro cuantitativo de riesgos | Equipo |

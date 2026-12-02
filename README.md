@@ -75,7 +75,7 @@ En Jira, el proyecto **EC** (épicas, historias, habilitadores y sprints 1–4) 
 | 4 | EN-003 | Recuperación de servicio con respaldo, monitoreo y RTO/RPO. |
 | 4 | Green IT | Ocho optimizaciones PERN, Lighthouse/SWDM y estándares documentados. |
 
-US-007 está **Listo** en Jira (EC-11). El detalle del backlog y riesgos se mantiene en [Artefactos Jira](<docs/02 Planificación/02 Artefactos Jira V_1_0_0.md>) y [Registro de riesgos](<docs/02 Planificación/03 Registro de riesgos V_1_0_0.md>).
+US-007 está **Listo** en Jira (EC-11). El detalle del backlog y riesgos se mantiene en [Artefactos Jira](<docs/02 Planificación/02 Artefactos Jira V_1_0_0.md>) y [Registro de riesgos](<docs/02 Planificación/03 Registro de riesgos V_1_1_0.md>).
 
 ## Arquitectura y tecnologías
 
@@ -327,7 +327,7 @@ También puede utilizar el [índice documental central](<docs/00 Índice de docu
 
 1. [Transformación a ágil y backlog](<docs/02 Planificación/01 Transformando a ágil V_1_0_0.md>)
 2. [Artefactos Jira](<docs/02 Planificación/02 Artefactos Jira V_1_0_0.md>)
-3. [Registro de riesgos](<docs/02 Planificación/03 Registro de riesgos V_1_0_0.md>)
+3. [Registro de riesgos](<docs/02 Planificación/03 Registro de riesgos V_1_1_0.md>)
 4. [Presupuesto](<docs/02 Planificación/04 Presupuesto del proyecto V_1_0_0.md>)
 
 ### Estándares del repositorio

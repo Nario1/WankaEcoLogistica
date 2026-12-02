@@ -29,7 +29,7 @@ WankaEcoLogística Huancayo es una aplicación web PERN (PostgreSQL/PostGIS, Exp
 | Sprint 1 — Base operativa | Adaptativo | 26/09/2026 | 26/09/2026 | Cumple (EC Sprint 1 closed) |
 | Sprint 2 — Optimización | Adaptativo | 08/10/2026 | 08/10/2026 | Cumple |
 | Sprint 3 — Campo / PWA | Adaptativo | 03/11/2026 | 03/11/2026 | Cumple |
-| Sprint 4 — Sostenibilidad | Adaptativo | 17/11/2026 | 17/11/2026 | Cumple |
+| Sprint 4 — Sostenibilidad | Adaptativo | 17/11/2026 | 13/11/2026 | Cumple (−4 días vs. plan; EC Sprint 4 closed) |
 | Cierre documental + EVM | Predictivo | 02/12/2026 | 02/12/2026 | Cumple (`docs/04 Cierre`) |
 | Video MP4 (5 min) | Predictivo | 02/12/2026 | 01/12/2026 | Cumple — enlace MP4 publicado en [`docs/05 Video proyecto/`](<../05 Video proyecto/01 Enlace y Ficha del Video V_1_0_0.md>) |
 
